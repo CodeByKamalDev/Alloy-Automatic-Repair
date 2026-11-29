@@ -1,0 +1,66 @@
+[
+    {
+        "Experiment Number": 1,
+        "Date": "2026-11-26 21:36:15",
+        "Metrics": {
+            "Total Mutants": 2,
+            "Detected Mutants": 2,
+            "Successful Repairs": 2,
+            "Failed Repairs": 0,
+            "Detection Rate (%)": 100.0,
+            "Repair Success Rate (%)": 100.0,
+            "Total Repair Time (seconds)": 0.01132,
+            "Average Repair Time (seconds)": 0.00566,
+            "Total Validation Time (seconds)": 3.076119,
+            "Average Validation Time (seconds)": 1.538059
+        }
+    },
+    {
+        "Experiment Number": 2,
+        "Date": "2026-11-26 21:38:36",
+        "Metrics": {
+            "Total Mutants": 2,
+            "Detected Mutants": 2,
+            "Successful Repairs": 2,
+            "Failed Repairs": 0,
+            "Detection Rate (%)": 100.0,
+            "Repair Success Rate (%)": 100.0,
+            "Total Repair Time (seconds)": 0.009487,
+            "Average Repair Time (seconds)": 0.004744,
+            "Total Validation Time (seconds)": 2.900281,
+            "Average Validation Time (seconds)": 1.45014
+        }
+    },
+    {
+        "Experiment Number": 3,
+        "Date": "2026-11-26 21:55:57",
+        "Metrics": {
+            "Total Mutants": 2,
+            "Detected Mutants": 2,
+            "Successful Repairs": 2,
+            "Failed Repairs": 0,
+            "Detection Rate (%)": 100.0,
+            "Repair Success Rate (%)": 100.0,
+            "Total Repair Time (seconds)": 0.010348,
+            "Average Repair Time (seconds)": 0.005174,
+            "Total Validation Time (seconds)": 2.829391,
+            "Average Validation Time (seconds)": 1.414695
+        }
+    },
+    {
+        "Experiment Number": 4,
+        "Date": "2026-11-26 22:03:19",
+        "Metrics": {
+            "Total Mutants": 2,
+            "Detected Mutants": 2,
+            "Successful Repairs": 2,
+            "Failed Repairs": 0,
+            "Detection Rate (%)": 100.0,
+            "Repair Success Rate (%)": 100.0,
+            "Total Repair Time (seconds)": 0.012344,
+            "Average Repair Time (seconds)": 0.006172,
+            "Total Validation Time (seconds)": 2.933696,
+            "Average Validation Time (seconds)": 1.466848
+        }
+    }
+]
