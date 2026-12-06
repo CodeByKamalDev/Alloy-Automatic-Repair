@@ -1,156 +1,73 @@
+"""Charts comparing the proposed method with baseline/ablations."""
 from pathlib import Path
-import json
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-
-# مسیر فایل تاریخچه آزمایش‌ها
-HISTORY_FILE = Path("results/experiment_history.json")
-
-# مسیر ذخیره نمودارها
 CHARTS_DIR = Path("results/charts")
+ORDER = ["MUT_ONLY", "NO_LOC", "NO_TPL", "PROPOSED"]
 
 
-def load_experiment_history():
-
-    if not HISTORY_FILE.exists():
-        print("Error: Experiment history file not found.")
-        return []
-
-    with HISTORY_FILE.open("r", encoding="utf-8") as file:
-        history = json.load(file)
-
-    if not history:
-        print("Error: Experiment history is empty.")
-        return []
-
-    return history
+def _bars(ax, labels, vals, title, ylabel):
+    bars = ax.bar(labels, vals)
+    ax.bar_label(bars, fmt="%.1f", padding=2)
+    ax.set_title(title)
+    ax.set_ylabel(ylabel)
+    ax.grid(axis="y", alpha=.3)
 
 
-def generate_charts():
-
-    history = load_experiment_history()
-
-    if not history:
-        return
-
+def generate_charts(rep):
     CHARTS_DIR.mkdir(parents=True, exist_ok=True)
+    ov = {m: rep["overall"][m] for m in ORDER if m in rep["overall"]}
+    labels = list(ov)
 
-    # استخراج شماره آزمایش‌ها
-    experiment_numbers = [
-        item["Experiment Number"]
-        for item in history
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    x = range(len(labels))
+
+    ax.bar(
+        [i - .2 for i in x],
+        [ov[m]["plausible_rate_%"] for m in labels],
+        .4, label="Plausible"
+    )
+    ax.bar(
+        [i + .2 for i in x],
+        [ov[m]["correct_rate_%"] for m in labels],
+        .4, label="Correct"
+    )
+
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(labels)
+    ax.set_ylabel("% of faults")
+    ax.set_ylim(0, 105)
+    ax.set_title("Repair rate: plausible vs correct")
+    ax.legend()
+    ax.grid(axis="y", alpha=.3)
+
+    fig.savefig(CHARTS_DIR / "repair_rates.png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+    metrics = [
+        ("overfitting_rate_%", "Overfitting rate", "%", "overfitting_rate.png"),
+        ("avg_candidates", "Average candidates tried", "Candidates", "avg_candidates.png"),
+        ("avg_seconds", "Average search time", "Seconds", "avg_time.png")
     ]
 
-    # استخراج معیارهای ارزیابی
-    repair_times = [
-        item["Metrics"]["Average Repair Time (seconds)"]
-        for item in history
-    ]
+    for key, title, ylabel, filename in metrics:
+        fig, ax = plt.subplots(figsize=(7, 4.2))
 
-    validation_times = [
-        item["Metrics"]["Average Validation Time (seconds)"]
-        for item in history
-    ]
+        if key in ("avg_candidates", "avg_seconds"):
+            vals = [ov[m][key]["mean"] for m in labels]
+            errors = [ov[m][key]["std"] for m in labels]
+            bars = ax.bar(labels, vals, yerr=errors, capsize=4)
+            ax.bar_label(bars, fmt="%.1f", padding=3)
+        else:
+            _bars(ax, labels, [ov[m][key] for m in labels], title, ylabel)
 
-    detection_rates = [
-        item["Metrics"]["Detection Rate (%)"]
-        for item in history
-    ]
+        ax.set_title(title)
+        ax.set_ylabel(ylabel)
+        ax.grid(axis="y", alpha=.3)
 
-    repair_success_rates = [
-        item["Metrics"]["Repair Success Rate (%)"]
-        for item in history
-    ]
+        fig.savefig(CHARTS_DIR / filename, dpi=200, bbox_inches="tight")
+        plt.close(fig)
 
-    # نمودار اول: میانگین زمان ترمیم
-    plt.figure(figsize=(9, 5))
-
-    plt.plot(
-        experiment_numbers,
-        repair_times,
-        marker="o"
-    )
-
-    plt.title("Average Repair Time")
-    plt.xlabel("Experiment Number")
-    plt.ylabel("Time (seconds)")
-    plt.xticks(experiment_numbers)
-    plt.grid(True)
-
-    plt.savefig(
-        CHARTS_DIR / "average_repair_time.png",
-        dpi=300,
-        bbox_inches="tight"
-    )
-
-    plt.close()
-
-    # نمودار دوم: میانگین زمان اعتبارسنجی
-    plt.figure(figsize=(9, 5))
-
-    plt.plot(
-        experiment_numbers,
-        validation_times,
-        marker="o"
-    )
-
-    plt.title("Average Validation Time")
-    plt.xlabel("Experiment Number")
-    plt.ylabel("Time (seconds)")
-    plt.xticks(experiment_numbers)
-    plt.grid(True)
-
-    plt.savefig(
-        CHARTS_DIR / "average_validation_time.png",
-        dpi=300,
-        bbox_inches="tight"
-    )
-
-    plt.close()
-
-    # نمودار سوم: نرخ شناسایی و موفقیت ترمیم
-    plt.figure(figsize=(9, 5))
-
-    plt.plot(
-        experiment_numbers,
-        detection_rates,
-        marker="o",
-        label="Detection Rate"
-    )
-
-    plt.plot(
-        experiment_numbers,
-        repair_success_rates,
-        marker="s",
-        label="Repair Success Rate"
-    )
-
-    plt.title("Detection and Repair Success Rates")
-    plt.xlabel("Experiment Number")
-    plt.ylabel("Rate (%)")
-    plt.xticks(experiment_numbers)
-    plt.ylim(0, 105)
-    plt.grid(True)
-    plt.legend()
-
-    plt.savefig(
-        CHARTS_DIR / "success_rates.png",
-        dpi=300,
-        bbox_inches="tight"
-    )
-
-    plt.close()
-
-    print("\nAll charts generated successfully.")
-
-    print("Charts saved in:", CHARTS_DIR)
-
-    print("\nGenerated files:")
-
-    print("1. average_repair_time.png")
-    print("2. average_validation_time.png")
-    print("3. success_rates.png")
-
-
-if __name__ == "__main__":
-    generate_charts()
+    print("charts saved in", CHARTS_DIR)

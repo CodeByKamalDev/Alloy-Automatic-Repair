@@ -1,138 +1,105 @@
-# مدیریت اجرای کل پروژه
-
+"""Run the full experiment: faults -> 4 repair methods -> held-out + equivalence check -> metrics -> charts.
+Usage: python -m src.main --prepare | --run [--max-seconds N] | --report"""
+import argparse, json, time
 from pathlib import Path
+from .alloy_utils import split_facts, render
+from .dataset import MODELS_DIR, load_model, make_faults
+from .equivalence import equivalent
+from .evaluation import aggregate, save_report
+from .plot_results import generate_charts
+from .repair import METHODS, repair
+from .validator import evaluate, save_cache
 
-from src.mutation import generate_mutants
-from src.repair import repair_file
-from src.validator import validate_model
-from src.evaluation import (
-    calculate_metrics,
-    save_metrics,
-    save_experiment_history
-)
-from src.plot_results import generate_charts
-import time
-
-
-def main():
-
-    print("=" * 45)
-    print("ALLOY AUTOMATIC REPAIR SYSTEM")
-    print("=" * 45)
-
-    # متغیرهای ارزیابی
-    total_mutants = 0
-    detected_mutants = 0
-    successful_repairs = 0
-
-    # زمان‌های تمام جهش‌ها در این لیست‌ها ذخیره می‌شوند
-    repair_times = []
-    validation_times = []
+RAW = Path("results/raw/results_v2.json")
+BUDGET = 40
 
 
-    original = Path("models/original.als")
+def models():
+    return sorted(p.name for p in MODELS_DIR.iterdir() if (p / "spec.als").exists())
 
-    print("\n[1] Validating original model")
 
-    original_result = validate_model(original)
+def prepare():
+    for m in models():
+        if not (MODELS_DIR / m / "faults" / "index.json").exists():
+            idx = make_faults(m)
+            print(m, "->", len(idx), "faults")
+    save_cache()
 
-    print("Original Status:", original_result)
 
-    print("\n[2] Generating mutants")
+def run(max_seconds):
+    t0 = time.time()
+    records = json.loads(RAW.read_text()) if RAW.exists() else []
+    done = {(r["model"], r["fault"], r["method"]) for r in records}
+    for m in models():
+        spec, tests = load_model(m)
+        base, _ = split_facts(spec)
+        for f in json.loads((MODELS_DIR / m / "faults" / "index.json").read_text()):
+            if all((m, f["id"], meth) in done for meth in METHODS):
+                continue
+            if time.time() - t0 > max_seconds:
+                print("time limit reached - rerun to continue"); return False
+            ftext = (MODELS_DIR / m / "faults" / f"{f['id']}.als").read_text()
+            _, ffacts = split_facts(ftext)
+            for meth in METHODS:
+                if (m, f["id"], meth) in done:
+                    continue
+                r = repair(base, ffacts, tests, meth, budget=BUDGET, seed=1)
+                rec = dict(model=m, fault=f["id"], order=f["order"], method=meth, plausible=r["plausible"],
+                           candidates=r["candidates"], seconds=round(r["seconds"], 3), edit_size=len(r["edits"]),
+                           edits=r["edits"], held_pass=None, equivalent=None, correct=False, overfit=False)
+                if r["plausible"]:
+                    rtext = render(base, r["facts"])
+                    ev = evaluate(rtext, tests)
 
-    mutants = generate_mutants()
+                    if ev is not None:
+                        rec["seen_pass"] = bool(ev[0] == ev[1])
+                        rec["held_pass"] = bool(ev[2] == ev[3])
 
-    # تعداد کل جهش‌های تولیدشده
-    total_mutants = len(mutants)
+                        eq = equivalent(spec, rtext, scope=4)
+                        rec["equivalent"] = eq
 
-    print("\n[3] Validating mutants")
+                        # Overfitting means passing seen tests but failing held-out tests.
+                        rec["overfit"] = bool(
+                            rec["seen_pass"] and not rec["held_pass"]
+                        )
 
-    for mutant in mutants:
+                        # Correct repair requires all tests and bounded equivalence.
+                        rec["correct"] = bool(
+                            rec["seen_pass"]
+                            and rec["held_pass"]
+                            and eq is True
+                        )
 
-        print("\nMutant:", mutant.name)
+                        if eq is None:
+                            rec["equivalence_error"] = True
 
-        result = validate_model(mutant)
+                    else:
+                        rec["validation_error"] = True
+                        rec["seen_pass"] = None
+                        rec["held_pass"] = None
+                records.append(rec)
+                print(m, f["id"], meth, "plausible" if r["plausible"] else "FAIL", "correct" if rec["correct"] else "",
+                      r["candidates"], flush=True)
+            RAW.parent.mkdir(parents=True, exist_ok=True)
+            RAW.write_text(json.dumps(records, indent=1, ensure_ascii=False), encoding="utf-8")
+            save_cache()
+    return True
 
-        print("Mutant Status:", result)
 
-        if result in ("ERROR", "TIMEOUT"):
-            print("Could not analyze mutant.")
-            continue
-
-        # بررسی شناسایی جهش
-        if result != "COUNTEREXAMPLE":
-            print("Mutant violation was not detected.")
-            continue
-
-        detected_mutants += 1
-
-        print("\n[4] Applying repair pattern")
-
-        # شروع اندازه‌گیری زمان ترمیم
-        repair_start = time.perf_counter()
-
-        repaired = repair_file(mutant)
-
-        # پایان اندازه‌گیری زمان ترمیم
-        repair_end = time.perf_counter()
-
-        repair_duration = repair_end - repair_start
-        repair_times.append(repair_duration)
-
-        print(f"Repair Time: {repair_duration:.6f} seconds")
-
-        if repaired is None:
-            print("Repair pattern not found.")
-            continue
-
-        print("\n[5] Validating repaired model")
-
-        # شروع اندازه‌گیری زمان اعتبارسنجی
-        validation_start = time.perf_counter()
-
-        repaired_result = validate_model(repaired)
-
-        # پایان اندازه‌گیری زمان اعتبارسنجی
-        validation_end = time.perf_counter()
-
-        validation_duration = validation_end - validation_start
-        validation_times.append(validation_duration)
-
-        print(f"Validation Time: {validation_duration:.6f} seconds")
-        print("Repaired Status:", repaired_result)
-
-        if repaired_result == "VALID":
-
-            successful_repairs += 1
-            print("Repair successful!")
-
-        elif repaired_result in ("ERROR", "TIMEOUT"):
-
-            print("Repaired model validation failed.")
-
-        else:
-
-            print("Repair was not successful.")
-
-    # محاسبه معیارهای ارزیابی
-    print("\n[6] Evaluating system performance")
-
-    metrics = calculate_metrics(
-        total_mutants,
-        detected_mutants,
-        successful_repairs,
-        repair_times,
-        validation_times
-    )   
-
-    # ذخیره گزارش
-    save_metrics(metrics)
-    save_experiment_history(metrics)
-    #ایجاد نمودار
-    generate_charts()
-
-    print("\nPROJECT EXECUTION FINISHED")
+def report():
+    records = json.loads(RAW.read_text())
+    rep = aggregate(records)
+    save_report(rep)
+    generate_charts(rep)
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--prepare", action="store_true")
+    ap.add_argument("--run", action="store_true")
+    ap.add_argument("--report", action="store_true")
+    ap.add_argument("--max-seconds", type=int, default=240)
+    a = ap.parse_args()
+    if a.prepare: prepare()
+    if a.run and run(a.max_seconds): report()
+    if a.report: report()

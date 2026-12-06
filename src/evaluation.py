@@ -1,112 +1,112 @@
-from pathlib import Path
+"""Metrics per method: repair rate, correct-repair rate, overfitting rate, cost, edit size."""
 import json
-
+from collections import defaultdict
+from pathlib import Path
+from statistics import mean, stdev
 
 RESULTS_DIR = Path("results")
 
 
-def calculate_metrics(total_mutants, detected_mutants,
-                      successful_repairs,
-                      repair_times=None,
-                      validation_times=None):
-
-    failed_repairs = total_mutants - successful_repairs
-
-    detection_rate = (
-        detected_mutants / total_mutants * 100
-        if total_mutants > 0 else 0
-    )
-
-    repair_success_rate = (
-        successful_repairs / total_mutants * 100
-        if total_mutants > 0 else 0
-    )
-
-    # اگر زمان‌ها ارائه نشده باشند، لیست خالی در نظر گرفته می‌شود
-    repair_times = repair_times or []
-    validation_times = validation_times or []
-
-    # محاسبه مجموع زمان‌ها
-    total_repair_time = sum(repair_times)
-    total_validation_time = sum(validation_times)
-
-    # محاسبه میانگین زمان‌ها
-    average_repair_time = (
-        total_repair_time / len(repair_times)
-        if repair_times else 0
-    )
-
-    average_validation_time = (
-        total_validation_time / len(validation_times)
-        if validation_times else 0
-    )
-
-    metrics = {
-        "Total Mutants": total_mutants,
-        "Detected Mutants": detected_mutants,
-        "Successful Repairs": successful_repairs,
-        "Failed Repairs": failed_repairs,
-        "Detection Rate (%)": round(detection_rate, 2),
-        "Repair Success Rate (%)": round(repair_success_rate, 2),
-
-        "Total Repair Time (seconds)": round(total_repair_time, 6),
-        "Average Repair Time (seconds)": round(average_repair_time, 6),
-
-        "Total Validation Time (seconds)": round(total_validation_time, 6),
-        "Average Validation Time (seconds)": round(average_validation_time, 6)
+def avg_std(values):
+    if not values:
+        return {"mean": 0, "std": 0}
+    return {
+        "mean": round(mean(values), 2),
+        "std": round(stdev(values), 2) if len(values) > 1 else 0
     }
 
-    return metrics
 
+def _stats(rs):
+    n = len(rs)
 
-def save_metrics(metrics):
+    pl = [r for r in rs if r.get("plausible", False)]
+    ok = [r for r in rs if r.get("correct", False)]
+    overfit = [r for r in rs if r.get("overfit", False)]
 
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    errors = [
+        r for r in rs
+        if r.get("validation_error", False)
+    ]
 
-    output_file = RESULTS_DIR / "evaluation_report.json"
+    equivalence_errors = [
+        r for r in rs
+        if r.get("equivalence_error", False)
+    ]
 
-    with output_file.open("w", encoding="utf-8") as file:
-        json.dump(metrics, file, indent=4, ensure_ascii=False)
+    # Only repairs with an actual held-out evaluation
+    # are included in the overfitting-rate denominator.
+    evaluated = [
+        r for r in pl
+        if r.get("held_pass") is not None
+        and not r.get("validation_error", False)
+    ]
 
-    print("\n========== EVALUATION RESULTS ==========")
+    return {
+        "faults": n,
+        "plausible_repairs": len(pl),
+        "correct_repairs": len(ok),
+        "overfitting_repairs": len(overfit),
+        "validation_errors": len(errors),
+        "equivalence_errors": len(equivalence_errors),
 
-    for name, value in metrics.items():
-        print(f"{name}: {value}")
+        "plausible_rate_%": round(
+            100 * len(pl) / n, 1
+        ) if n else 0,
 
-    print("========================================")
+        "correct_rate_%": round(
+            100 * len(ok) / n, 1
+        ) if n else 0,
 
-    print("Evaluation report saved:", output_file)
+        "overfitting_rate_%": round(
+            100 * len(overfit) / len(evaluated), 1
+        ) if evaluated else 0,
 
-    return output_file
+        "avg_candidates": avg_std(
+            [r["candidates"] for r in rs]
+        ),
 
-def save_experiment_history(metrics):
+        "avg_seconds": avg_std(
+            [r["seconds"] for r in rs]
+        ),
 
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-
-    history_file = RESULTS_DIR / "experiment_history.json"
-
-    # خواندن تاریخچه قبلی
-    if history_file.exists():
-        with history_file.open("r", encoding="utf-8") as file:
-            history = json.load(file)
-    else:
-        history = []
-
-    # ایجاد رکورد جدید
-    from datetime import datetime
-
-    experiment = {
-        "Experiment Number": len(history) + 1,
-        "Date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "Metrics": metrics
+        "avg_edit_size": avg_std(
+            [r["edit_size"] for r in pl]
+        ),
     }
 
-    history.append(experiment)
 
-    # ذخیره تاریخچه جدید
-    with history_file.open("w", encoding="utf-8") as file:
-        json.dump(history, file, indent=4, ensure_ascii=False)
+def aggregate(records):
+    by_method = defaultdict(list)
+    by_order = defaultdict(list)
+    by_model = defaultdict(list)
 
-    print("\nExperiment history saved:", history_file)
+    for r in records:
+        by_method[r["method"]].append(r)
+        by_order[(r["method"], r["order"])].append(r)
+        by_model[(r["method"], r["model"])].append(r)
 
-    return history_file
+    return {
+        "overall": {
+            m: _stats(v) for m, v in by_method.items()
+        },
+        "by_fault_order": {
+            f"{m}|{o}-edit": _stats(v)
+            for (m, o), v in sorted(by_order.items())
+        },
+        "by_model": {
+            f"{m}|{mod}": _stats(v)
+            for (m, mod), v in sorted(by_model.items())
+        },
+    }
+
+
+def save_report(rep):
+    RESULTS_DIR.mkdir(exist_ok=True)
+    path = RESULTS_DIR / "evaluation_report.json"
+
+    path.write_text(
+        json.dumps(rep, indent=2, ensure_ascii=False),
+        encoding="utf-8"
+    )
+
+    print(json.dumps(rep["overall"], indent=2))
