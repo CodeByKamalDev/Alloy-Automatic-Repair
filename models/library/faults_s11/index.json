@@ -1,0 +1,31 @@
+[
+  {
+    "id": "F01",
+    "order": 1,
+    "injected": [
+      "BookHasAuthor: 'some'->'no' (quantifier/multiplicity)"
+    ]
+  },
+  {
+    "id": "F02",
+    "order": 1,
+    "injected": [
+      "FinedCannotBorrow: 'no'->'some' (multiplicity)"
+    ]
+  },
+  {
+    "id": "F03",
+    "order": 1,
+    "injected": [
+      "MaxLoans: 'all'->'some' (quantifier)"
+    ]
+  },
+  {
+    "id": "F04",
+    "order": 2,
+    "injected": [
+      "drop fact BookHasAuthor",
+      "MaxLoans: 'all'->'some' (quantifier)"
+    ]
+  }
+]

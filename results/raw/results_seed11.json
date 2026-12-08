@@ -1,0 +1,2198 @@
+[
+ {
+  "model": "filesystem",
+  "fault": "F01",
+  "order": 1,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 9,
+  "seconds": 5.813,
+  "edit_size": 1,
+  "edits": [
+   "OthersHaveParent: 'all'->'some' (quantifier)"
+  ],
+  "held_pass": true,
+  "equivalent": false,
+  "correct": false,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F01",
+  "order": 1,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 1,
+  "seconds": 0.623,
+  "edit_size": 1,
+  "edits": [
+   "OthersHaveParent: 'one'->'lone' (multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F01",
+  "order": 1,
+  "method": "NO_TPL",
+  "plausible": true,
+  "candidates": 4,
+  "seconds": 2.576,
+  "edit_size": 1,
+  "edits": [
+   "OthersHaveParent: 'all'->'some' (quantifier)"
+  ],
+  "held_pass": true,
+  "equivalent": false,
+  "correct": false,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F01",
+  "order": 1,
+  "method": "MUT_ONLY",
+  "plausible": true,
+  "candidates": 1,
+  "seconds": 0.649,
+  "edit_size": 1,
+  "edits": [
+   "OthersHaveParent: 'all'->'some' (quantifier)"
+  ],
+  "held_pass": true,
+  "equivalent": false,
+  "correct": false,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F02",
+  "order": 1,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 8,
+  "seconds": 4.822,
+  "edit_size": 1,
+  "edits": [
+   "RootTop: 'some'->'lone' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F02",
+  "order": 1,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 4,
+  "seconds": 2.477,
+  "edit_size": 1,
+  "edits": [
+   "RootTop: 'some'->'no' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F02",
+  "order": 1,
+  "method": "NO_TPL",
+  "plausible": true,
+  "candidates": 3,
+  "seconds": 1.727,
+  "edit_size": 1,
+  "edits": [
+   "RootTop: 'some'->'lone' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F02",
+  "order": 1,
+  "method": "MUT_ONLY",
+  "plausible": true,
+  "candidates": 8,
+  "seconds": 4.904,
+  "edit_size": 1,
+  "edits": [
+   "RootTop: 'some'->'lone' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F03",
+  "order": 1,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 16,
+  "seconds": 15.298,
+  "edit_size": 1,
+  "edits": [
+   "Acyclic: 'some'->'lone' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F03",
+  "order": 1,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 1,
+  "seconds": 1.107,
+  "edit_size": 1,
+  "edits": [
+   "drop fact Acyclic"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F03",
+  "order": 1,
+  "method": "NO_TPL",
+  "plausible": true,
+  "candidates": 11,
+  "seconds": 10.927,
+  "edit_size": 1,
+  "edits": [
+   "Acyclic: 'some'->'lone' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F03",
+  "order": 1,
+  "method": "MUT_ONLY",
+  "plausible": true,
+  "candidates": 5,
+  "seconds": 3.955,
+  "edit_size": 1,
+  "edits": [
+   "Acyclic: 'some'->'no' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F04",
+  "order": 2,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 1,
+  "seconds": 1.136,
+  "edit_size": 1,
+  "edits": [
+   "OthersHaveParent: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F04",
+  "order": 2,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 7,
+  "seconds": 6.976,
+  "edit_size": 1,
+  "edits": [
+   "OthersHaveParent: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F04",
+  "order": 2,
+  "method": "NO_TPL",
+  "plausible": true,
+  "candidates": 1,
+  "seconds": 1.136,
+  "edit_size": 1,
+  "edits": [
+   "OthersHaveParent: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F04",
+  "order": 2,
+  "method": "MUT_ONLY",
+  "plausible": true,
+  "candidates": 1,
+  "seconds": 1.136,
+  "edit_size": 1,
+  "edits": [
+   "OthersHaveParent: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F01",
+  "order": 1,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 1,
+  "seconds": 1.007,
+  "edit_size": 1,
+  "edits": [
+   "OneRoomPerGuest: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F01",
+  "order": 1,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 9,
+  "seconds": 8.563,
+  "edit_size": 1,
+  "edits": [
+   "OneRoomPerGuest: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F01",
+  "order": 1,
+  "method": "NO_TPL",
+  "plausible": true,
+  "candidates": 1,
+  "seconds": 1.007,
+  "edit_size": 1,
+  "edits": [
+   "OneRoomPerGuest: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F01",
+  "order": 1,
+  "method": "MUT_ONLY",
+  "plausible": false,
+  "candidates": 20,
+  "seconds": 14.159,
+  "edit_size": 1,
+  "edits": [
+   "UsedHotel: 'some'->'no' (quantifier/multiplicity)"
+  ],
+  "held_pass": null,
+  "equivalent": null,
+  "correct": false,
+  "overfit": false,
+  "seed": 11
+ },
+ {
+  "model": "hotel",
+  "fault": "F02",
+  "order": 1,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 2,
+  "seconds": 1.473,
+  "edit_size": 1,
+  "edits": [
+   "OneRoomPerGuest: 'lone'->'one' (multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F02",
+  "order": 1,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 1,
+  "seconds": 1.007,
+  "edit_size": 1,
+  "edits": [
+   "NoStrandedGuests: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F02",
+  "order": 1,
+  "method": "NO_TPL",
+  "plausible": true,
+  "candidates": 2,
+  "seconds": 1.473,
+  "edit_size": 1,
+  "edits": [
+   "OneRoomPerGuest: 'lone'->'one' (multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F02",
+  "order": 1,
+  "method": "MUT_ONLY",
+  "plausible": true,
+  "candidates": 4,
+  "seconds": 2.51,
+  "edit_size": 1,
+  "edits": [
+   "OneRoomPerGuest: 'lone'->'one' (multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F03",
+  "order": 1,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 16,
+  "seconds": 10.959,
+  "edit_size": 1,
+  "edits": [
+   "UsedHotel: 'one'->'some' (multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F03",
+  "order": 1,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 11,
+  "seconds": 7.801,
+  "edit_size": 1,
+  "edits": [
+   "UsedHotel: 'one'->'some' (multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F03",
+  "order": 1,
+  "method": "NO_TPL",
+  "plausible": true,
+  "candidates": 16,
+  "seconds": 10.959,
+  "edit_size": 1,
+  "edits": [
+   "UsedHotel: 'one'->'some' (multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F03",
+  "order": 1,
+  "method": "MUT_ONLY",
+  "plausible": true,
+  "candidates": 13,
+  "seconds": 9.057,
+  "edit_size": 1,
+  "edits": [
+   "UsedHotel: 'one'->'some' (multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F04",
+  "order": 2,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 11,
+  "seconds": 6.338,
+  "edit_size": 1,
+  "edits": [
+   "UsedHotel: 'no'->'some' (multiplicity)"
+  ],
+  "held_pass": false,
+  "equivalent": false,
+  "correct": false,
+  "overfit": true,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F04",
+  "order": 2,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 2,
+  "seconds": 1.154,
+  "edit_size": 1,
+  "edits": [
+   "UsedHotel: 'no'->'some' (multiplicity)"
+  ],
+  "held_pass": false,
+  "equivalent": false,
+  "correct": false,
+  "overfit": true,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F04",
+  "order": 2,
+  "method": "NO_TPL",
+  "plausible": true,
+  "candidates": 11,
+  "seconds": 6.338,
+  "edit_size": 1,
+  "edits": [
+   "UsedHotel: 'no'->'some' (multiplicity)"
+  ],
+  "held_pass": false,
+  "equivalent": false,
+  "correct": false,
+  "overfit": true,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F04",
+  "order": 2,
+  "method": "MUT_ONLY",
+  "plausible": false,
+  "candidates": 15,
+  "seconds": 8.972,
+  "edit_size": 1,
+  "edits": [
+   "OneRoomPerGuest: 'all'->'some' (quantifier)"
+  ],
+  "held_pass": null,
+  "equivalent": null,
+  "correct": false,
+  "overfit": false,
+  "seed": 11
+ },
+ {
+  "model": "library",
+  "fault": "F01",
+  "order": 1,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 2,
+  "seconds": 1.28,
+  "edit_size": 1,
+  "edits": [
+   "BookHasAuthor: 'no'->'some' (multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F01",
+  "order": 1,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 4,
+  "seconds": 2.89,
+  "edit_size": 1,
+  "edits": [
+   "BookHasAuthor: 'no'->'some' (multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F01",
+  "order": 1,
+  "method": "NO_TPL",
+  "plausible": true,
+  "candidates": 2,
+  "seconds": 1.28,
+  "edit_size": 1,
+  "edits": [
+   "BookHasAuthor: 'no'->'some' (multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F01",
+  "order": 1,
+  "method": "MUT_ONLY",
+  "plausible": true,
+  "candidates": 4,
+  "seconds": 2.761,
+  "edit_size": 1,
+  "edits": [
+   "BookHasAuthor: 'no'->'some' (multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F02",
+  "order": 1,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 9,
+  "seconds": 5.655,
+  "edit_size": 1,
+  "edits": [
+   "FinedCannotBorrow: 'some'->'no' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F02",
+  "order": 1,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 13,
+  "seconds": 8.23,
+  "edit_size": 1,
+  "edits": [
+   "FinedCannotBorrow: 'some'->'no' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F02",
+  "order": 1,
+  "method": "NO_TPL",
+  "plausible": true,
+  "candidates": 9,
+  "seconds": 5.655,
+  "edit_size": 1,
+  "edits": [
+   "FinedCannotBorrow: 'some'->'no' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F02",
+  "order": 1,
+  "method": "MUT_ONLY",
+  "plausible": true,
+  "candidates": 17,
+  "seconds": 10.853,
+  "edit_size": 1,
+  "edits": [
+   "FinedCannotBorrow: 'some'->'no' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F03",
+  "order": 1,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 1,
+  "seconds": 0.668,
+  "edit_size": 1,
+  "edits": [
+   "MaxLoans: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F03",
+  "order": 1,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 7,
+  "seconds": 4.652,
+  "edit_size": 1,
+  "edits": [
+   "MaxLoans: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F03",
+  "order": 1,
+  "method": "NO_TPL",
+  "plausible": true,
+  "candidates": 1,
+  "seconds": 0.668,
+  "edit_size": 1,
+  "edits": [
+   "MaxLoans: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F03",
+  "order": 1,
+  "method": "MUT_ONLY",
+  "plausible": true,
+  "candidates": 3,
+  "seconds": 2.069,
+  "edit_size": 1,
+  "edits": [
+   "MaxLoans: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F04",
+  "order": 2,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 38,
+  "seconds": 39.518,
+  "edit_size": 2,
+  "edits": [
+   "MaxLoans: 'some'->'all' (quantifier/multiplicity)",
+   "add template [all x: Book | one x.author]"
+  ],
+  "held_pass": true,
+  "equivalent": false,
+  "correct": false,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F04",
+  "order": 2,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 34,
+  "seconds": 35.382,
+  "edit_size": 2,
+  "edits": [
+   "MaxLoans: 'some'->'all' (quantifier/multiplicity)",
+   "add template [all x: Book | some x.author]"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F04",
+  "order": 2,
+  "method": "NO_TPL",
+  "plausible": false,
+  "candidates": 40,
+  "seconds": 40.538,
+  "edit_size": 1,
+  "edits": [
+   "MaxLoans: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": null,
+  "equivalent": null,
+  "correct": false,
+  "overfit": false,
+  "seed": 11
+ },
+ {
+  "model": "library",
+  "fault": "F04",
+  "order": 2,
+  "method": "MUT_ONLY",
+  "plausible": false,
+  "candidates": 14,
+  "seconds": 13.676,
+  "edit_size": 1,
+  "edits": [
+   "MaxLoans: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": null,
+  "equivalent": null,
+  "correct": false,
+  "overfit": false,
+  "seed": 11
+ },
+ {
+  "model": "social",
+  "fault": "F01",
+  "order": 1,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 2,
+  "seconds": 1.422,
+  "edit_size": 1,
+  "edits": [
+   "HasEmail: 'lone'->'one' (multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": false,
+  "correct": false,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F01",
+  "order": 1,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 6,
+  "seconds": 5.687,
+  "edit_size": 1,
+  "edits": [
+   "add template [all x: Person | some x.email]"
+  ],
+  "held_pass": true,
+  "equivalent": false,
+  "correct": false,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F01",
+  "order": 1,
+  "method": "NO_TPL",
+  "plausible": true,
+  "candidates": 2,
+  "seconds": 1.422,
+  "edit_size": 1,
+  "edits": [
+   "HasEmail: 'lone'->'one' (multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": false,
+  "correct": false,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F01",
+  "order": 1,
+  "method": "MUT_ONLY",
+  "plausible": true,
+  "candidates": 8,
+  "seconds": 7.411,
+  "edit_size": 1,
+  "edits": [
+   "HasEmail: 'lone'->'some' (multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F02",
+  "order": 1,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 25,
+  "seconds": 23.983,
+  "edit_size": 1,
+  "edits": [
+   "add template [blocked = ~blocked]"
+  ],
+  "held_pass": true,
+  "equivalent": false,
+  "correct": false,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F02",
+  "order": 1,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 25,
+  "seconds": 23.073,
+  "edit_size": 1,
+  "edits": [
+   "add template [blocked = ~blocked]"
+  ],
+  "held_pass": true,
+  "equivalent": false,
+  "correct": false,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F02",
+  "order": 1,
+  "method": "NO_TPL",
+  "plausible": true,
+  "candidates": 31,
+  "seconds": 28.106,
+  "edit_size": 2,
+  "edits": [
+   "NoBlockedFriends: 'lone'->'some' (multiplicity)",
+   "NoBlockedFriends: 'some'->'no' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F02",
+  "order": 1,
+  "method": "MUT_ONLY",
+  "plausible": false,
+  "candidates": 12,
+  "seconds": 10.458,
+  "edit_size": 0,
+  "edits": [],
+  "held_pass": null,
+  "equivalent": null,
+  "correct": false,
+  "overfit": false,
+  "seed": 11
+ },
+ {
+  "model": "social",
+  "fault": "F03",
+  "order": 1,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 4,
+  "seconds": 2.824,
+  "edit_size": 1,
+  "edits": [
+   "NoBlockedFriends: 'some'->'no' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F03",
+  "order": 1,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 22,
+  "seconds": 19.956,
+  "edit_size": 1,
+  "edits": [
+   "NoBlockedFriends: 'some'->'no' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F03",
+  "order": 1,
+  "method": "NO_TPL",
+  "plausible": true,
+  "candidates": 4,
+  "seconds": 2.824,
+  "edit_size": 1,
+  "edits": [
+   "NoBlockedFriends: 'some'->'no' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F03",
+  "order": 1,
+  "method": "MUT_ONLY",
+  "plausible": true,
+  "candidates": 14,
+  "seconds": 12.382,
+  "edit_size": 1,
+  "edits": [
+   "NoBlockedFriends: 'some'->'no' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F04",
+  "order": 2,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 20,
+  "seconds": 21.103,
+  "edit_size": 1,
+  "edits": [
+   "add template [all x: Person | one x.email]"
+  ],
+  "held_pass": false,
+  "equivalent": false,
+  "correct": false,
+  "overfit": true,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F04",
+  "order": 2,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 25,
+  "seconds": 25.452,
+  "edit_size": 1,
+  "edits": [
+   "add template [all x: Person | one x.email]"
+  ],
+  "held_pass": false,
+  "equivalent": false,
+  "correct": false,
+  "overfit": true,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F04",
+  "order": 2,
+  "method": "NO_TPL",
+  "plausible": false,
+  "candidates": 40,
+  "seconds": 39.253,
+  "edit_size": 0,
+  "edits": [],
+  "held_pass": null,
+  "equivalent": null,
+  "correct": false,
+  "overfit": false,
+  "seed": 11
+ },
+ {
+  "model": "social",
+  "fault": "F04",
+  "order": 2,
+  "method": "MUT_ONLY",
+  "plausible": false,
+  "candidates": 7,
+  "seconds": 7.063,
+  "edit_size": 0,
+  "edits": [],
+  "held_pass": null,
+  "equivalent": null,
+  "correct": false,
+  "overfit": false,
+  "seed": 11
+ },
+ {
+  "model": "student_course",
+  "fault": "F01",
+  "order": 1,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 15,
+  "seconds": 9.779,
+  "edit_size": 1,
+  "edits": [
+   "GroupsUsed: 'all'->'some' (quantifier)"
+  ],
+  "held_pass": false,
+  "equivalent": false,
+  "correct": false,
+  "overfit": true,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F01",
+  "order": 1,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 19,
+  "seconds": 14.854,
+  "edit_size": 1,
+  "edits": [
+   "drop fact GroupsUsed"
+  ],
+  "held_pass": false,
+  "equivalent": false,
+  "correct": false,
+  "overfit": true,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F01",
+  "order": 1,
+  "method": "NO_TPL",
+  "plausible": true,
+  "candidates": 15,
+  "seconds": 9.779,
+  "edit_size": 1,
+  "edits": [
+   "GroupsUsed: 'all'->'some' (quantifier)"
+  ],
+  "held_pass": false,
+  "equivalent": false,
+  "correct": false,
+  "overfit": true,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F01",
+  "order": 1,
+  "method": "MUT_ONLY",
+  "plausible": true,
+  "candidates": 10,
+  "seconds": 6.405,
+  "edit_size": 1,
+  "edits": [
+   "GroupsUsed: 'no'->'some' (multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F02",
+  "order": 1,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 1,
+  "seconds": 0.643,
+  "edit_size": 1,
+  "edits": [
+   "MembershipRule: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F02",
+  "order": 1,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 12,
+  "seconds": 10.808,
+  "edit_size": 1,
+  "edits": [
+   "add template [all x: Student | one x.groups]"
+  ],
+  "held_pass": true,
+  "equivalent": false,
+  "correct": false,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F02",
+  "order": 1,
+  "method": "NO_TPL",
+  "plausible": true,
+  "candidates": 1,
+  "seconds": 0.643,
+  "edit_size": 1,
+  "edits": [
+   "MembershipRule: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F02",
+  "order": 1,
+  "method": "MUT_ONLY",
+  "plausible": true,
+  "candidates": 7,
+  "seconds": 6.386,
+  "edit_size": 1,
+  "edits": [
+   "MembershipRule: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F03",
+  "order": 1,
+  "method": "PROPOSED",
+  "plausible": true,
+  "candidates": 1,
+  "seconds": 0.643,
+  "edit_size": 1,
+  "edits": [
+   "EnrollRule: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F03",
+  "order": 1,
+  "method": "NO_LOC",
+  "plausible": true,
+  "candidates": 28,
+  "seconds": 26.103,
+  "edit_size": 1,
+  "edits": [
+   "EnrollRule: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F03",
+  "order": 1,
+  "method": "NO_TPL",
+  "plausible": true,
+  "candidates": 1,
+  "seconds": 0.643,
+  "edit_size": 1,
+  "edits": [
+   "EnrollRule: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F03",
+  "order": 1,
+  "method": "MUT_ONLY",
+  "plausible": true,
+  "candidates": 12,
+  "seconds": 10.655,
+  "edit_size": 1,
+  "edits": [
+   "EnrollRule: 'some'->'all' (quantifier/multiplicity)"
+  ],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "seed": 11,
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F04",
+  "order": 2,
+  "method": "PROPOSED",
+  "plausible": false,
+  "candidates": 40,
+  "seconds": 37.213,
+  "edit_size": 1,
+  "edits": [
+   "MembershipRule: 'some'->'one' (quantifier/multiplicity)"
+  ],
+  "held_pass": null,
+  "equivalent": null,
+  "correct": false,
+  "overfit": false,
+  "seed": 11
+ },
+ {
+  "model": "student_course",
+  "fault": "F04",
+  "order": 2,
+  "method": "NO_LOC",
+  "plausible": false,
+  "candidates": 40,
+  "seconds": 38.851,
+  "edit_size": 1,
+  "edits": [
+   "add template [all x: Student | one x.groups]"
+  ],
+  "held_pass": null,
+  "equivalent": null,
+  "correct": false,
+  "overfit": false,
+  "seed": 11
+ },
+ {
+  "model": "student_course",
+  "fault": "F04",
+  "order": 2,
+  "method": "NO_TPL",
+  "plausible": false,
+  "candidates": 40,
+  "seconds": 32.377,
+  "edit_size": 1,
+  "edits": [
+   "MembershipRule: 'some'->'one' (quantifier/multiplicity)"
+  ],
+  "held_pass": null,
+  "equivalent": null,
+  "correct": false,
+  "overfit": false,
+  "seed": 11
+ },
+ {
+  "model": "student_course",
+  "fault": "F04",
+  "order": 2,
+  "method": "MUT_ONLY",
+  "plausible": false,
+  "candidates": 20,
+  "seconds": 14.123,
+  "edit_size": 1,
+  "edits": [
+   "MembershipRule: 'some'->'one' (quantifier/multiplicity)"
+  ],
+  "held_pass": null,
+  "equivalent": null,
+  "correct": false,
+  "overfit": false,
+  "seed": 11
+ },
+ {
+  "model": "filesystem",
+  "fault": "F01",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 2.695,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "RootTop",
+    "no (Root . parent)"
+   ],
+   [
+    "OthersHaveParent",
+    "all o : Obj + Root | one o"
+   ],
+   [
+    "Acyclic",
+    "no d : Dir | d in (d . (^ parent))"
+   ],
+   [
+    "ReachRoot",
+    "all o : Obj - Root | Root in (o . (^ parent))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F02",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 2.577,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "RootTop",
+    "! (some (Root . parent))"
+   ],
+   [
+    "OthersHaveParent",
+    "all o : Obj - Root | one (o . parent)"
+   ],
+   [
+    "Acyclic",
+    "no d : Dir | d in (d . (^ parent))"
+   ],
+   [
+    "ReachRoot",
+    "all o : Obj - Root | Root in (o . (^ parent))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F03",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 2.541,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "RootTop",
+    "no (Root . parent)"
+   ],
+   [
+    "OthersHaveParent",
+    "all o : Obj - Root | one (o . parent)"
+   ],
+   [
+    "Acyclic",
+    "some d : Dir | ! (d in (d . (^ parent)))"
+   ],
+   [
+    "ReachRoot",
+    "all o : Obj - Root | Root in (o . (^ parent))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F04",
+  "order": 2,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 2.421,
+  "edit_size": 3,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "RootTop",
+    "no (Root . parent)"
+   ],
+   [
+    "OthersHaveParent",
+    "all o : Obj - Root | one (o . parent)"
+   ],
+   [
+    "Acyclic",
+    "no d : Dir | d in (d . (^ parent))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F01",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 3.154,
+  "edit_size": 3,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "OneRoomPerGuest",
+    "all g : Guest | lone (g . stays)"
+   ],
+   [
+    "RoomExclusive",
+    "all r : Room | lone (stays . r)"
+   ],
+   [
+    "UsedHotel",
+    "some Guest"
+   ],
+   [
+    "NoStrandedGuests",
+    "all g : Guest | some (g . stays)"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F02",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 2.67,
+  "edit_size": 3,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "OneRoomPerGuest",
+    "all g : Guest | lone (g . stays)"
+   ],
+   [
+    "RoomExclusive",
+    "all r : Room | lone (stays . r)"
+   ],
+   [
+    "UsedHotel",
+    "some Guest"
+   ],
+   [
+    "NoStrandedGuests",
+    "all g : Guest | some (g . stays)"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F03",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 2.519,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "OneRoomPerGuest",
+    "all g : Guest | lone (g . stays)"
+   ],
+   [
+    "RoomExclusive",
+    "all r : Room | lone (stays . r)"
+   ],
+   [
+    "UsedHotel",
+    "some Guest"
+   ],
+   [
+    "NoStrandedGuests",
+    "all g : Guest | some (g . stays)"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F04",
+  "order": 2,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 1.972,
+  "edit_size": 3,
+  "edits": [],
+  "held_pass": false,
+  "equivalent": false,
+  "correct": false,
+  "overfit": true,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "OneRoomPerGuest",
+    "all g : Guest | lone (g . stays)"
+   ],
+   [
+    "UsedHotel",
+    "! (no Guest)"
+   ],
+   [
+    "NoStrandedGuests",
+    "all g : Guest | some (g . stays)"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F01",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 2.744,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "BookHasAuthor",
+    "all b : Book | ! (no (b . author))"
+   ],
+   [
+    "MaxLoans",
+    "all m : Member | (# {m . borrowed}) <= 2"
+   ],
+   [
+    "SingleBorrower",
+    "all b : Book | lone (borrowed . b)"
+   ],
+   [
+    "FinedCannotBorrow",
+    "all m : Member | (some (m . fines)) => (no (m . borrowed))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F02",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 3.182,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "BookHasAuthor",
+    "all b : Book | some (b . author)"
+   ],
+   [
+    "MaxLoans",
+    "all m : Member | (# {m . borrowed}) <= 2"
+   ],
+   [
+    "SingleBorrower",
+    "all b : Book | lone (borrowed . b)"
+   ],
+   [
+    "FinedCannotBorrow",
+    "all m : Member | (some (m . fines)) => (! (some (m . borrowed)))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F03",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 3.001,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": false,
+  "correct": false,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "BookHasAuthor",
+    "all b : Book | some (b . author)"
+   ],
+   [
+    "MaxLoans",
+    "some m : Member | (# {m . borrowed}) = 2"
+   ],
+   [
+    "SingleBorrower",
+    "all b : Book | lone (borrowed . b)"
+   ],
+   [
+    "FinedCannotBorrow",
+    "all m : Member | (some (m . fines)) => (no (m . borrowed))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F04",
+  "order": 2,
+  "method": "BEAFIX",
+  "plausible": false,
+  "candidates": 0,
+  "seconds": 62.041,
+  "edit_size": 0,
+  "edits": [],
+  "held_pass": null,
+  "equivalent": null,
+  "correct": false,
+  "overfit": false,
+  "tool_status": "no-repair",
+  "external": true,
+  "seed": 11
+ },
+ {
+  "model": "social",
+  "fault": "F01",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 2.818,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": false,
+  "correct": false,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "Symmetric",
+    "friends = (~ friends)"
+   ],
+   [
+    "Irreflexive",
+    "no p : Person | p in (p . friends)"
+   ],
+   [
+    "NoBlockedFriends",
+    "no (friends & blocked)"
+   ],
+   [
+    "HasEmail",
+    "all p : Person | ! (lone (p . email))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F02",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 2.548,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": false,
+  "correct": false,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "Symmetric",
+    "friends = (~ friends)"
+   ],
+   [
+    "Irreflexive",
+    "no p : Person | p in (p . friends)"
+   ],
+   [
+    "NoBlockedFriends",
+    "lone (friends -> blocked)"
+   ],
+   [
+    "HasEmail",
+    "all p : Person | some (p . email)"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F03",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 2.587,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "Symmetric",
+    "friends = (~ friends)"
+   ],
+   [
+    "Irreflexive",
+    "no p : Person | p in (p . friends)"
+   ],
+   [
+    "NoBlockedFriends",
+    "! (some (friends & blocked))"
+   ],
+   [
+    "HasEmail",
+    "all p : Person | some (p . email)"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F04",
+  "order": 2,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 13.54,
+  "edit_size": 3,
+  "edits": [],
+  "held_pass": false,
+  "equivalent": false,
+  "correct": false,
+  "overfit": true,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "Symmetric",
+    "friends = (~ friends)"
+   ],
+   [
+    "Irreflexive",
+    "no p : Person | (p . email) in (p . friends)"
+   ],
+   [
+    "NoBlockedFriends",
+    "no (friends & blocked)"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F01",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 3.045,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "MembershipRule",
+    "all s : Student | one (s . groups)"
+   ],
+   [
+    "EnrollRule",
+    "all c : Course | some (c . enrolled)"
+   ],
+   [
+    "NoCyclePrereq",
+    "no c : Course | c in (c . (^ prereq))"
+   ],
+   [
+    "GroupsUsed",
+    "all g : Group | ! (no (groups . g))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F02",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 2.905,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "MembershipRule",
+    "all s : Student | one (s . groups)"
+   ],
+   [
+    "EnrollRule",
+    "all c : Course | some (c . enrolled)"
+   ],
+   [
+    "NoCyclePrereq",
+    "no c : Course | c in (c . (^ prereq))"
+   ],
+   [
+    "GroupsUsed",
+    "all g : Group | some (groups . g)"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F03",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 3.552,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "seed": 11,
+  "repaired_facts": [
+   [
+    "MembershipRule",
+    "all s : Student | one (s . groups)"
+   ],
+   [
+    "EnrollRule",
+    "all c : Course | some (c . enrolled)"
+   ],
+   [
+    "NoCyclePrereq",
+    "no c : Course | c in (c . (^ prereq))"
+   ],
+   [
+    "GroupsUsed",
+    "all g : Group | some (groups . g)"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F04",
+  "order": 2,
+  "method": "BEAFIX",
+  "plausible": false,
+  "candidates": 0,
+  "seconds": 61.726,
+  "edit_size": 0,
+  "edits": [],
+  "held_pass": null,
+  "equivalent": null,
+  "correct": false,
+  "overfit": false,
+  "tool_status": "no-repair",
+  "external": true,
+  "seed": 11
+ }
+]

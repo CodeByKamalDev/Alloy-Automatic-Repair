@@ -1,0 +1,73 @@
+{
+  "id": "graphs_acyclic_3",
+  "problem": "graphs",
+  "source": "graphs/graphs_acyclic_3.als",
+  "predicate": "acyclic",
+  "faulty_body": "all n : Node | no n & n.(*adj)",
+  "reference_body": "all a:Node | a not in a.^adj",
+  "tests": [
+    {
+      "name": "t0",
+      "kind": "diff",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": false
+    },
+    {
+      "name": "t4",
+      "kind": "pos",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t6",
+      "kind": "neg",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t7",
+      "kind": "neg",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t1",
+      "kind": "diff",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t2",
+      "kind": "diff",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t3",
+      "kind": "diff",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t5",
+      "kind": "neg",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": true
+    },
+    {
+      "name": "t8",
+      "kind": "neg",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": true
+    }
+  ]
+}

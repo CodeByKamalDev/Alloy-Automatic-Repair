@@ -1,0 +1,73 @@
+{
+  "id": "trash_inv10_15",
+  "problem": "trash",
+  "source": "trash/trash_inv10_15.als",
+  "predicate": "inv10",
+  "faulty_body": "all x, y : File | x -> y in link and y in Trash implies x in Trash",
+  "reference_body": "Trash.link in Trash",
+  "tests": [
+    {
+      "name": "t0",
+      "kind": "diff",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": false
+    },
+    {
+      "name": "t4",
+      "kind": "pos",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": false
+    },
+    {
+      "name": "t7",
+      "kind": "neg",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t8",
+      "kind": "neg",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t1",
+      "kind": "diff",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t2",
+      "kind": "diff",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t3",
+      "kind": "diff",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t5",
+      "kind": "neg",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t6",
+      "kind": "neg",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": true
+    }
+  ]
+}

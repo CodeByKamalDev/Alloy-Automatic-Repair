@@ -1,0 +1,94 @@
+{
+  "id": "cv_inv2_40",
+  "problem": "cv",
+  "source": "cv/cv_inv2_40.als",
+  "predicate": "inv2",
+  "faulty_body": "all u:User, w:Work | some i:Institution | w in u.profile implies (u in w.source or i in w.source)",
+  "reference_body": "all u:User, w:Work | w in u.profile implies (u in w.source or some i:Institution | i in w.source)",
+  "tests": [
+    {
+      "name": "t11",
+      "kind": "neg",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t2",
+      "kind": "diff",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": false
+    },
+    {
+      "name": "t5",
+      "kind": "pos",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t7",
+      "kind": "pos",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t8",
+      "kind": "neg",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t0",
+      "kind": "diff",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t1",
+      "kind": "diff",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t10",
+      "kind": "neg",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": true
+    },
+    {
+      "name": "t3",
+      "kind": "diff",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t4",
+      "kind": "pos",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": true
+    },
+    {
+      "name": "t6",
+      "kind": "pos",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": true
+    },
+    {
+      "name": "t9",
+      "kind": "neg",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": true
+    }
+  ]
+}

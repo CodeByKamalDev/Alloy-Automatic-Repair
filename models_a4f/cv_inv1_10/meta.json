@@ -1,0 +1,66 @@
+{
+  "id": "cv_inv1_10",
+  "problem": "cv",
+  "source": "cv/cv_inv1_10.als",
+  "predicate": "inv1",
+  "faulty_body": "all w1, w2 : Work | w1->w2 in profile",
+  "reference_body": "all u:User | u.visible in u.profile",
+  "tests": [
+    {
+      "name": "t3",
+      "kind": "diff",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": false
+    },
+    {
+      "name": "t5",
+      "kind": "neg",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t7",
+      "kind": "neg",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t0",
+      "kind": "diff",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t1",
+      "kind": "diff",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t2",
+      "kind": "diff",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t4",
+      "kind": "neg",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": true
+    },
+    {
+      "name": "t6",
+      "kind": "neg",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": true
+    }
+  ]
+}

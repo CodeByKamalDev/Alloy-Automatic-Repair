@@ -1,0 +1,66 @@
+{
+  "id": "classroom_inv1_7",
+  "problem": "classroom",
+  "source": "classroom/inv1to4/classroom_inv1_7.als",
+  "predicate": "inv1",
+  "faulty_body": "Student in Person",
+  "reference_body": "Person in Student",
+  "tests": [
+    {
+      "name": "t1",
+      "kind": "diff",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": false
+    },
+    {
+      "name": "t4",
+      "kind": "pos",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t6",
+      "kind": "pos",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t0",
+      "kind": "diff",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t2",
+      "kind": "diff",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t3",
+      "kind": "diff",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t5",
+      "kind": "pos",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": true
+    },
+    {
+      "name": "t7",
+      "kind": "pos",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": true
+    }
+  ]
+}

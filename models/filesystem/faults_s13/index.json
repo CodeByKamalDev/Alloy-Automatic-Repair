@@ -1,0 +1,31 @@
+[
+  {
+    "id": "F01",
+    "order": 1,
+    "injected": [
+      "RootTop: 'no'->'some' (multiplicity)"
+    ]
+  },
+  {
+    "id": "F02",
+    "order": 1,
+    "injected": [
+      "Acyclic: 'no'->'some' (multiplicity)"
+    ]
+  },
+  {
+    "id": "F03",
+    "order": 1,
+    "injected": [
+      "OthersHaveParent: '-'->'+' (diff->union)"
+    ]
+  },
+  {
+    "id": "F04",
+    "order": 2,
+    "injected": [
+      "OthersHaveParent: 'one'->'lone' (multiplicity)",
+      "RootTop: 'no'->'some' (multiplicity)"
+    ]
+  }
+]

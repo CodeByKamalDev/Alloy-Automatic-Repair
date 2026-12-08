@@ -1,0 +1,87 @@
+{
+  "id": "lts_inv1_13",
+  "problem": "lts",
+  "source": "lts/lts_inv1_13.als",
+  "predicate": "inv1",
+  "faulty_body": "some State.trans.State",
+  "reference_body": "all s: State | some s.trans",
+  "tests": [
+    {
+      "name": "t0",
+      "kind": "diff",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": false
+    },
+    {
+      "name": "t10",
+      "kind": "neg",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": false
+    },
+    {
+      "name": "t4",
+      "kind": "pos",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t6",
+      "kind": "pos",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t8",
+      "kind": "neg",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t1",
+      "kind": "diff",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t2",
+      "kind": "diff",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t3",
+      "kind": "diff",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t5",
+      "kind": "pos",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": true
+    },
+    {
+      "name": "t7",
+      "kind": "pos",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": true
+    },
+    {
+      "name": "t9",
+      "kind": "neg",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": false
+    }
+  ]
+}

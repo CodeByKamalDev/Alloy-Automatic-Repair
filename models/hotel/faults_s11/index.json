@@ -1,0 +1,31 @@
+[
+  {
+    "id": "F01",
+    "order": 1,
+    "injected": [
+      "OneRoomPerGuest: 'all'->'some' (quantifier)"
+    ]
+  },
+  {
+    "id": "F02",
+    "order": 1,
+    "injected": [
+      "NoStrandedGuests: 'all'->'some' (quantifier)"
+    ]
+  },
+  {
+    "id": "F03",
+    "order": 1,
+    "injected": [
+      "UsedHotel: 'some'->'one' (quantifier/multiplicity)"
+    ]
+  },
+  {
+    "id": "F04",
+    "order": 2,
+    "injected": [
+      "UsedHotel: 'some'->'no' (quantifier/multiplicity)",
+      "drop fact RoomExclusive"
+    ]
+  }
+]

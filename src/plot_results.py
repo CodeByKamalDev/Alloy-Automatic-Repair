@@ -5,7 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 CHARTS_DIR = Path("results/charts")
-ORDER = ["MUT_ONLY", "NO_LOC", "NO_TPL", "PROPOSED"]
+ORDER = ["MUT_ONLY", "NO_LOC", "NO_TPL", "PROPOSED", "AREPAIR", "BEAFIX"]
 
 
 def _bars(ax, labels, vals, title, ylabel):

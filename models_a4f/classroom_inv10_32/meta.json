@@ -1,0 +1,80 @@
+{
+  "id": "classroom_inv10_32",
+  "problem": "classroom",
+  "source": "classroom/inv10/classroom_inv10_32.als",
+  "predicate": "inv10",
+  "faulty_body": "all x : Class, y : Student | y in Group",
+  "reference_body": "all c:Class, s:Student | some s.(c.Groups)",
+  "tests": [
+    {
+      "name": "t0",
+      "kind": "diff",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": false
+    },
+    {
+      "name": "t4",
+      "kind": "pos",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": false
+    },
+    {
+      "name": "t5",
+      "kind": "pos",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": false
+    },
+    {
+      "name": "t8",
+      "kind": "neg",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t9",
+      "kind": "neg",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t1",
+      "kind": "diff",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t2",
+      "kind": "diff",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t3",
+      "kind": "diff",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t6",
+      "kind": "neg",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": true
+    },
+    {
+      "name": "t7",
+      "kind": "neg",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": true
+    }
+  ]
+}

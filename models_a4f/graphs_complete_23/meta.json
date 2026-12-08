@@ -1,0 +1,94 @@
+{
+  "id": "graphs_complete_23",
+  "problem": "graphs",
+  "source": "graphs/graphs_complete_23.als",
+  "predicate": "complete",
+  "faulty_body": "all n:Node | n in adj.Node",
+  "reference_body": "all n:Node | Node in n.adj",
+  "tests": [
+    {
+      "name": "t1",
+      "kind": "diff",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": false
+    },
+    {
+      "name": "t11",
+      "kind": "neg",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": false
+    },
+    {
+      "name": "t6",
+      "kind": "pos",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t7",
+      "kind": "pos",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t9",
+      "kind": "neg",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t0",
+      "kind": "diff",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t10",
+      "kind": "neg",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": true
+    },
+    {
+      "name": "t2",
+      "kind": "diff",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t3",
+      "kind": "diff",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t4",
+      "kind": "pos",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": true
+    },
+    {
+      "name": "t5",
+      "kind": "pos",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": true
+    },
+    {
+      "name": "t8",
+      "kind": "neg",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": true
+    }
+  ]
+}

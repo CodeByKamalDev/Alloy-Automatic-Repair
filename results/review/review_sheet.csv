@@ -1,0 +1,201 @@
+﻿review_id,model,fault,candidate_source,reference,faulty,repaired,repair_edits,reviewer,notes
+R001,social,F01,saved_raw_result,"HasEmail: all p: Person | some p.email
+Irreflexive: no p: Person | p in p.friends
+NoBlockedFriends: no friends & blocked
+Symmetric: friends = ~friends","HasEmail: all p: Person | lone p.email
+Irreflexive: no p: Person | p in p.friends
+NoBlockedFriends: no friends & blocked
+Symmetric: friends = ~friends","HasEmail: all p : Person | ! (lone (p . email))
+Irreflexive: no p : Person | p in (p . friends)
+NoBlockedFriends: no (friends & blocked)
+Symmetric: friends = (~ friends)",BEAFIX repair,,
+R002,student_course,F03,reconstructed_legacy_result,EnrollRule: all c: Course | some c.enrolled,EnrollRule: some c: Course | some c.enrolled,EnrollRule: all c: Course | some c.enrolled,EnrollRule: 'some'->'all' (quantifier/multiplicity),,
+R003,student_course,F01,reconstructed_legacy_result,"EnrollRule: all c: Course | some c.enrolled
+Tpl6: (absent)","EnrollRule: (absent)
+Tpl6: (absent)","EnrollRule: (absent)
+Tpl6: all x: Course | one x.enrolled",add template [all x: Course | one x.enrolled],,
+R004,social,F02,reconstructed_legacy_result,NoBlockedFriends: no friends & blocked,NoBlockedFriends: lone friends & blocked,NoBlockedFriends: no friends & blocked,NoBlockedFriends: 'lone'->'some' (multiplicity) | NoBlockedFriends: 'some'->'no' (quantifier/multiplicity),,
+R005,social,F01,reconstructed_legacy_result,HasEmail: all p: Person | some p.email,HasEmail: all p: Person | lone p.email,HasEmail: all p: Person | one p.email,HasEmail: 'lone'->'one' (multiplicity),,
+R006,filesystem,F01,saved_raw_result,"Acyclic: no d: Dir | d in d.^parent
+OthersHaveParent: all o: Obj - Root | one o.parent
+ReachRoot: all o: Obj - Root | Root in o.^parent
+RootTop: no Root.parent","Acyclic: no d: Dir | d in d.^parent
+OthersHaveParent: all o: Obj + Root | one o.parent
+ReachRoot: all o: Obj - Root | Root in o.^parent
+RootTop: no Root.parent","Acyclic: no d : Dir | d in (d . (^ parent))
+OthersHaveParent: all o : Obj + Root | one o
+ReachRoot: all o : Obj - Root | Root in (o . (^ parent))
+RootTop: no (Root . parent)",BEAFIX repair,,
+R007,library,F04,reconstructed_legacy_result,"FinedCannotBorrow: all m: Member | some m.fines implies no m.borrowed
+SingleBorrower: all b: Book | lone borrowed.b","FinedCannotBorrow: all m: Member | some m.fines implies some m.borrowed
+SingleBorrower: all b: Book | one borrowed.b","FinedCannotBorrow: all m: Member | some m.fines implies no m.borrowed
+SingleBorrower: all b: Book | one borrowed.b",FinedCannotBorrow: 'some'->'no' (quantifier/multiplicity),,
+R008,hotel,F04,reconstructed_legacy_result,"RoomExclusive: all r: Room | lone stays.r
+UsedHotel: some Guest","RoomExclusive: (absent)
+UsedHotel: no Guest","RoomExclusive: (absent)
+UsedHotel: some Guest",UsedHotel: 'no'->'some' (multiplicity),,
+R009,library,F04,reconstructed_legacy_result,"BookHasAuthor: all b: Book | some b.author
+SingleBorrower: all b: Book | lone borrowed.b","BookHasAuthor: all b: Book | lone b.author
+SingleBorrower: (absent)","BookHasAuthor: all b: Book | one b.author
+SingleBorrower: (absent)",BookHasAuthor: 'lone'->'one' (multiplicity),,
+R010,social,F04,reconstructed_legacy_result,"Irreflexive: no p: Person | p in p.friends
+NoBlockedFriends: no friends & blocked","Irreflexive: (absent)
+NoBlockedFriends: no friends + blocked","Irreflexive: (absent)
+NoBlockedFriends: no friends & blocked",NoBlockedFriends: '+'->'&' (union<->intersection),,
+R011,filesystem,F02,saved_raw_result,"Acyclic: no d: Dir | d in d.^parent
+OthersHaveParent: all o: Obj - Root | one o.parent
+ReachRoot: all o: Obj - Root | Root in o.^parent
+RootTop: no Root.parent","Acyclic: some d: Dir | d in d.^parent
+OthersHaveParent: all o: Obj - Root | one o.parent
+ReachRoot: all o: Obj - Root | Root in o.^parent
+RootTop: no Root.parent","Acyclic: some d : Dir | ! (d in (d . (^ parent)))
+OthersHaveParent: all o : Obj - Root | one (o . parent)
+ReachRoot: all o : Obj - Root | Root in (o . (^ parent))
+RootTop: no (Root . parent)",BEAFIX repair,,
+R012,hotel,F02,reconstructed_legacy_result,"NoStrandedGuests: all g: Guest | some g.stays
+OneRoomPerGuest: all g: Guest | lone g.stays","NoStrandedGuests: some g: Guest | some g.stays
+OneRoomPerGuest: all g: Guest | lone g.stays","NoStrandedGuests: some g: Guest | some g.stays
+OneRoomPerGuest: all g: Guest | one g.stays",OneRoomPerGuest: 'lone'->'one' (multiplicity),,
+R013,library,F04,reconstructed_legacy_result,"BookHasAuthor: all b: Book | some b.author
+MaxLoans: all m: Member | #m.borrowed <= 2
+Tpl3: (absent)","BookHasAuthor: (absent)
+MaxLoans: some m: Member | #m.borrowed <= 2
+Tpl3: (absent)","BookHasAuthor: (absent)
+MaxLoans: all m: Member | #m.borrowed <= 2
+Tpl3: all x: Book | some x.author",MaxLoans: 'some'->'all' (quantifier/multiplicity) | add template [all x: Book | some x.author],,
+R014,hotel,F02,reconstructed_legacy_result,"NoStrandedGuests: all g: Guest | some g.stays
+OneRoomPerGuest: all g: Guest | lone g.stays","NoStrandedGuests: (absent)
+OneRoomPerGuest: all g: Guest | lone g.stays","NoStrandedGuests: (absent)
+OneRoomPerGuest: all g: Guest | one g.stays",OneRoomPerGuest: 'lone'->'one' (multiplicity),,
+R015,library,F04,reconstructed_legacy_result,"FinedCannotBorrow: all m: Member | some m.fines implies no m.borrowed
+SingleBorrower: all b: Book | lone borrowed.b","FinedCannotBorrow: all m: Member | some m.fines implies some m.borrowed
+SingleBorrower: all b: Book | one borrowed.b","FinedCannotBorrow: all m: Member | some m.fines implies no m.borrowed
+SingleBorrower: all b: Book | one borrowed.b",FinedCannotBorrow: 'some'->'no' (quantifier/multiplicity),,
+R016,filesystem,F03,saved_raw_result,"Acyclic: no d: Dir | d in d.^parent
+OthersHaveParent: all o: Obj - Root | one o.parent
+ReachRoot: all o: Obj - Root | Root in o.^parent
+RootTop: no Root.parent","Acyclic: some d: Dir | d in d.^parent
+OthersHaveParent: all o: Obj - Root | one o.parent
+ReachRoot: all o: Obj - Root | Root in o.^parent
+RootTop: no Root.parent","Acyclic: some d : Dir | ! (d in (d . (^ parent)))
+OthersHaveParent: all o : Obj - Root | one (o . parent)
+ReachRoot: all o : Obj - Root | Root in (o . (^ parent))
+RootTop: no (Root . parent)",BEAFIX repair,,
+R017,social,F03,reconstructed_legacy_result,HasEmail: all p: Person | some p.email,HasEmail: all p: Person | no p.email,HasEmail: all p: Person | some p.email,HasEmail: 'no'->'some' (multiplicity),,
+R018,library,F01,reconstructed_legacy_result,BookHasAuthor: all b: Book | some b.author,BookHasAuthor: all b: Book | no b.author,BookHasAuthor: all b: Book | some b.author,BookHasAuthor: 'no'->'some' (multiplicity),,
+R019,filesystem,F02,reconstructed_legacy_result,RootTop: no Root.parent,RootTop: some Root.parent,RootTop: lone Root.parent,RootTop: 'some'->'lone' (quantifier/multiplicity),,
+R020,hotel,F03,reconstructed_legacy_result,OneRoomPerGuest: all g: Guest | lone g.stays,OneRoomPerGuest: some g: Guest | lone g.stays,OneRoomPerGuest: all g: Guest | lone g.stays,OneRoomPerGuest: 'some'->'all' (quantifier/multiplicity),,
+R021,hotel,F03,saved_raw_result,"NoStrandedGuests: all g: Guest | some g.stays
+OneRoomPerGuest: all g: Guest | lone g.stays
+RoomExclusive: all r: Room | lone stays.r","NoStrandedGuests: all g: Guest | some g.stays
+OneRoomPerGuest: some g: Guest | lone g.stays
+RoomExclusive: all r: Room | lone stays.r","NoStrandedGuests: all g : Guest | some (g . stays)
+OneRoomPerGuest: all g : Guest | lone (g . stays)
+RoomExclusive: all r : Room | lone (stays . r)",BEAFIX repair,,
+R022,filesystem,F01,reconstructed_legacy_result,OthersHaveParent: all o: Obj - Root | one o.parent,OthersHaveParent: all o: Obj + Root | one o.parent,OthersHaveParent: some o: Obj + Root | one o.parent,OthersHaveParent: 'all'->'some' (quantifier),,
+R023,library,F03,reconstructed_legacy_result,FinedCannotBorrow: all m: Member | some m.fines implies no m.borrowed,FinedCannotBorrow: all m: Member | lone m.fines implies no m.borrowed,FinedCannotBorrow: all m: Member | some m.fines implies no m.borrowed,FinedCannotBorrow: 'lone'->'some' (multiplicity),,
+R024,hotel,F01,reconstructed_legacy_result,"NoStrandedGuests: all g: Guest | some g.stays
+OneRoomPerGuest: all g: Guest | lone g.stays","NoStrandedGuests: (absent)
+OneRoomPerGuest: all g: Guest | lone g.stays","NoStrandedGuests: (absent)
+OneRoomPerGuest: all g: Guest | one g.stays",OneRoomPerGuest: 'lone'->'one' (multiplicity),,
+R025,filesystem,F04,reconstructed_legacy_result,"OthersHaveParent: all o: Obj - Root | one o.parent
+RootTop: no Root.parent","OthersHaveParent: all o: Obj - Root | lone o.parent
+RootTop: some Root.parent","OthersHaveParent: all o: Obj - Root | lone o.parent
+RootTop: lone Root.parent",RootTop: 'some'->'lone' (quantifier/multiplicity),,
+R026,student_course,F02,saved_raw_result,"EnrollRule: all c: Course | some c.enrolled
+GroupsUsed: all g: Group | some groups.g
+MembershipRule: all s: Student | one s.groups
+NoCyclePrereq: no c: Course | c in c.^prereq","EnrollRule: all c: Course | some c.enrolled
+GroupsUsed: all g: Group | no groups.g
+MembershipRule: all s: Student | one s.groups
+NoCyclePrereq: no c: Course | c in c.^prereq","EnrollRule: all c : Course | some (c . enrolled)
+GroupsUsed: all g : Group | ! (no (groups . g))
+MembershipRule: all s : Student | one (s . groups)
+NoCyclePrereq: no c : Course | c in (c . (^ prereq))",BEAFIX repair,,
+R027,filesystem,F03,reconstructed_legacy_result,Acyclic: no d: Dir | d in d.^parent,Acyclic: some d: Dir | d in d.^parent,Acyclic: no d: Dir | d in d.^parent,Acyclic: 'some'->'no' (quantifier/multiplicity),,
+R028,hotel,F01,reconstructed_legacy_result,"NoStrandedGuests: all g: Guest | some g.stays
+Tpl3: (absent)","NoStrandedGuests: (absent)
+Tpl3: (absent)","NoStrandedGuests: (absent)
+Tpl3: all x: Guest | some x.stays",add template [all x: Guest | some x.stays],,
+R029,student_course,F04,reconstructed_legacy_result,"MembershipRule: all s: Student | one s.groups
+NoCyclePrereq: no c: Course | c in c.^prereq","MembershipRule: all s: Student | lone s.groups
+NoCyclePrereq: some c: Course | c in c.^prereq","MembershipRule: all s: Student | one s.groups
+NoCyclePrereq: no c: Course | c in c.^prereq",MembershipRule: 'lone'->'one' (multiplicity) | NoCyclePrereq: 'some'->'no' (quantifier/multiplicity),,
+R030,library,F02,reconstructed_legacy_result,FinedCannotBorrow: all m: Member | some m.fines implies no m.borrowed,FinedCannotBorrow: all m: Member | no m.fines implies no m.borrowed,FinedCannotBorrow: all m: Member | some m.fines implies no m.borrowed,FinedCannotBorrow: 'no'->'some' (multiplicity),,
+R031,social,F03,saved_raw_result,"HasEmail: all p: Person | some p.email
+Irreflexive: no p: Person | p in p.friends
+NoBlockedFriends: no friends & blocked
+Symmetric: friends = ~friends","HasEmail: all p: Person | no p.email
+Irreflexive: no p: Person | p in p.friends
+NoBlockedFriends: no friends & blocked
+Symmetric: friends = ~friends","HasEmail: all p : Person | ! (no (p . email))
+Irreflexive: no p : Person | p in (p . friends)
+NoBlockedFriends: no (friends & blocked)
+Symmetric: friends = (~ friends)",BEAFIX repair,,
+R032,library,F01,reconstructed_legacy_result,BookHasAuthor: all b: Book | some b.author,BookHasAuthor: all b: Book | no b.author,BookHasAuthor: all b: Book | some b.author,BookHasAuthor: 'no'->'some' (multiplicity),,
+R033,social,F03,reconstructed_legacy_result,HasEmail: all p: Person | some p.email,HasEmail: all p: Person | no p.email,HasEmail: all p: Person | some p.email,HasEmail: 'no'->'some' (multiplicity),,
+R034,student_course,F02,reconstructed_legacy_result,GroupsUsed: all g: Group | some groups.g,GroupsUsed: all g: Group | no groups.g,GroupsUsed: some g: Group | no groups.g,GroupsUsed: 'all'->'some' (quantifier),,
+R035,hotel,F03,reconstructed_legacy_result,"NoStrandedGuests: all g: Guest | some g.stays
+OneRoomPerGuest: all g: Guest | lone g.stays
+UsedHotel: some Guest","NoStrandedGuests: all g: Guest | some g.stays
+OneRoomPerGuest: all g: Guest | lone g.stays
+UsedHotel: (absent)","NoStrandedGuests: some g: Guest | some g.stays
+OneRoomPerGuest: all g: Guest | one g.stays
+UsedHotel: (absent)",OneRoomPerGuest: 'lone'->'one' (multiplicity) | NoStrandedGuests: 'all'->'some' (quantifier),,
+R036,hotel,F03,saved_raw_result,"NoStrandedGuests: all g: Guest | some g.stays
+OneRoomPerGuest: all g: Guest | lone g.stays
+RoomExclusive: all r: Room | lone stays.r
+UsedHotel: some Guest","NoStrandedGuests: all g: Guest | some g.stays
+OneRoomPerGuest: all g: Guest | lone g.stays
+RoomExclusive: all r: Room | lone stays.r
+UsedHotel: (absent)","NoStrandedGuests: all g : Guest | some (g . stays)
+OneRoomPerGuest: all g : Guest | lone (g . stays)
+RoomExclusive: one r : Room | ! (lone (stays . r))
+UsedHotel: (absent)",BEAFIX repair,,
+R037,hotel,F02,reconstructed_legacy_result,"NoStrandedGuests: all g: Guest | some g.stays
+OneRoomPerGuest: all g: Guest | lone g.stays","NoStrandedGuests: (absent)
+OneRoomPerGuest: all g: Guest | lone g.stays","NoStrandedGuests: (absent)
+OneRoomPerGuest: all g: Guest | one g.stays",OneRoomPerGuest: 'lone'->'one' (multiplicity),,
+R038,filesystem,F02,reconstructed_legacy_result,OthersHaveParent: all o: Obj - Root | one o.parent,OthersHaveParent: all o: Obj + Root | one o.parent,OthersHaveParent: (absent),drop fact OthersHaveParent,,
+R039,filesystem,F04,reconstructed_legacy_result,"OthersHaveParent: all o: Obj - Root | one o.parent
+RootTop: no Root.parent","OthersHaveParent: all o: Obj - Root | lone o.parent
+RootTop: some Root.parent","OthersHaveParent: all o: Obj - Root | lone o.parent
+RootTop: lone Root.parent",RootTop: 'some'->'lone' (quantifier/multiplicity),,
+R040,filesystem,F02,reconstructed_legacy_result,Acyclic: no d: Dir | d in d.^parent,Acyclic: some d: Dir | d in d.^parent,Acyclic: lone d: Dir | d in d.^parent,Acyclic: 'some'->'lone' (quantifier/multiplicity),,
+R041,student_course,F03,saved_raw_result,"EnrollRule: all c: Course | some c.enrolled
+GroupsUsed: all g: Group | some groups.g
+MembershipRule: all s: Student | one s.groups
+NoCyclePrereq: no c: Course | c in c.^prereq","EnrollRule: some c: Course | some c.enrolled
+GroupsUsed: all g: Group | some groups.g
+MembershipRule: all s: Student | one s.groups
+NoCyclePrereq: no c: Course | c in c.^prereq","EnrollRule: all c : Course | some (c . enrolled)
+GroupsUsed: all g : Group | some (groups . g)
+MembershipRule: all s : Student | one (s . groups)
+NoCyclePrereq: no c : Course | c in (c . (^ prereq))",BEAFIX repair,,
+R042,social,F03,reconstructed_legacy_result,NoBlockedFriends: no friends & blocked,NoBlockedFriends: some friends & blocked,NoBlockedFriends: no friends & blocked,NoBlockedFriends: 'some'->'no' (quantifier/multiplicity),,
+R043,filesystem,F01,reconstructed_legacy_result,OthersHaveParent: all o: Obj - Root | one o.parent,OthersHaveParent: all o: Obj + Root | one o.parent,OthersHaveParent: all o: Obj + Root | lone o.parent,OthersHaveParent: 'one'->'lone' (multiplicity),,
+R044,social,F04,reconstructed_legacy_result,"Irreflexive: no p: Person | p in p.friends
+NoBlockedFriends: no friends & blocked","Irreflexive: (absent)
+NoBlockedFriends: no friends + blocked","Irreflexive: (absent)
+NoBlockedFriends: no friends & blocked",NoBlockedFriends: '+'->'&' (union<->intersection),,
+R045,filesystem,F02,reconstructed_legacy_result,OthersHaveParent: all o: Obj - Root | one o.parent,OthersHaveParent: all o: Obj + Root | one o.parent,OthersHaveParent: some o: Obj + Root | one o.parent,OthersHaveParent: 'all'->'some' (quantifier),,
+R046,hotel,F04,saved_raw_result,"NoStrandedGuests: all g: Guest | some g.stays
+OneRoomPerGuest: all g: Guest | lone g.stays
+RoomExclusive: all r: Room | lone stays.r
+UsedHotel: some Guest","NoStrandedGuests: all g: Guest | some g.stays
+OneRoomPerGuest: all g: Guest | lone g.stays
+RoomExclusive: (absent)
+UsedHotel: no Guest","NoStrandedGuests: all g : Guest | some (g . stays)
+OneRoomPerGuest: all g : Guest | lone (g . stays)
+RoomExclusive: (absent)
+UsedHotel: ! (no Guest)",BEAFIX repair,,
+R047,library,F02,reconstructed_legacy_result,FinedCannotBorrow: all m: Member | some m.fines implies no m.borrowed,FinedCannotBorrow: all m: Member | no m.fines implies no m.borrowed,FinedCannotBorrow: all m: Member | some m.fines implies no m.borrowed,FinedCannotBorrow: 'no'->'some' (multiplicity),,
+R048,social,F04,reconstructed_legacy_result,"HasEmail: all p: Person | some p.email
+Irreflexive: no p: Person | p in p.friends
+Tpl18: (absent)","HasEmail: all p: Person | lone p.email
+Irreflexive: lone p: Person | p in p.friends
+Tpl18: (absent)","HasEmail: all p: Person | lone p.email
+Irreflexive: lone p: Person | p in p.friends
+Tpl18: all x: Person | some x.email",add template [all x: Person | some x.email],,
+R049,student_course,F01,reconstructed_legacy_result,GroupsUsed: all g: Group | some groups.g,GroupsUsed: all g: Group | no groups.g,GroupsUsed: some g: Group | no groups.g,GroupsUsed: 'all'->'some' (quantifier),,
+R050,student_course,F01,reconstructed_legacy_result,EnrollRule: all c: Course | some c.enrolled,EnrollRule: all c: Course | lone c.enrolled,EnrollRule: all c: Course | one c.enrolled,EnrollRule: 'lone'->'one' (multiplicity),,

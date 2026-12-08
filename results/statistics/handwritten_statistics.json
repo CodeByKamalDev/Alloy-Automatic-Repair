@@ -1,0 +1,549 @@
+{
+  "dataset": "handwritten",
+  "seeds": [
+    7,
+    11,
+    13
+  ],
+  "runs": 3,
+  "cases_per_run": {
+    "7": 20,
+    "11": 20,
+    "13": 20
+  },
+  "summary": {
+    "PROPOSED": {
+      "plausible_rate_%": {
+        "mean": 86.67,
+        "std": 7.64,
+        "ci95": [
+          67.69,
+          100.0
+        ],
+        "per_run": [
+          80.0,
+          95.0,
+          85.0
+        ],
+        "ci95_note": "t interval clipped to the metric's valid range [0, 100]"
+      },
+      "correct_rate_%": {
+        "mean": 53.33,
+        "std": 5.77,
+        "ci95": [
+          38.99,
+          67.68
+        ],
+        "per_run": [
+          50.0,
+          60.0,
+          50.0
+        ],
+        "ci95_note": "t interval clipped to the metric's valid range [0, 100]"
+      },
+      "overfitting_rate_%": {
+        "mean": 17.4,
+        "std": 1.51,
+        "ci95": [
+          13.65,
+          21.15
+        ],
+        "per_run": [
+          18.8,
+          15.8,
+          17.6
+        ],
+        "ci95_note": "t interval clipped to the metric's valid range [0, 100]"
+      },
+      "avg_candidates": {
+        "mean": 12.93,
+        "std": 2.18,
+        "ci95": [
+          7.51,
+          18.36
+        ],
+        "per_run": [
+          15.35,
+          11.1,
+          12.35
+        ],
+        "ci95_note": "t interval"
+      },
+      "avg_seconds": {
+        "mean": 9.8,
+        "std": 0.29,
+        "ci95": [
+          9.08,
+          10.52
+        ],
+        "per_run": [
+          10.13,
+          9.58,
+          9.7
+        ],
+        "ci95_note": "t interval"
+      },
+      "faults": {
+        "mean": 20,
+        "std": 0.0,
+        "ci95": [
+          20.0,
+          20.0
+        ],
+        "per_run": [
+          20,
+          20,
+          20
+        ],
+        "ci95_note": "t interval"
+      }
+    },
+    "NO_LOC": {
+      "plausible_rate_%": {
+        "mean": 86.67,
+        "std": 7.64,
+        "ci95": [
+          67.69,
+          100.0
+        ],
+        "per_run": [
+          80.0,
+          95.0,
+          85.0
+        ],
+        "ci95_note": "t interval clipped to the metric's valid range [0, 100]"
+      },
+      "correct_rate_%": {
+        "mean": 56.67,
+        "std": 7.64,
+        "ci95": [
+          37.69,
+          75.64
+        ],
+        "per_run": [
+          50.0,
+          65.0,
+          55.0
+        ],
+        "ci95_note": "t interval clipped to the metric's valid range [0, 100]"
+      },
+      "overfitting_rate_%": {
+        "mean": 17.53,
+        "std": 6.77,
+        "ci95": [
+          0.72,
+          34.35
+        ],
+        "per_run": [
+          25.0,
+          15.8,
+          11.8
+        ],
+        "ci95_note": "t interval clipped to the metric's valid range [0, 100]"
+      },
+      "avg_candidates": {
+        "mean": 16.4,
+        "std": 3.07,
+        "ci95": [
+          8.77,
+          24.03
+        ],
+        "per_run": [
+          19.65,
+          13.55,
+          16
+        ],
+        "ci95_note": "t interval"
+      },
+      "avg_seconds": {
+        "mean": 12.7,
+        "std": 0.38,
+        "ci95": [
+          11.77,
+          13.64
+        ],
+        "per_run": [
+          13.0,
+          12.28,
+          12.83
+        ],
+        "ci95_note": "t interval"
+      },
+      "faults": {
+        "mean": 20,
+        "std": 0.0,
+        "ci95": [
+          20.0,
+          20.0
+        ],
+        "per_run": [
+          20,
+          20,
+          20
+        ],
+        "ci95_note": "t interval"
+      }
+    },
+    "NO_TPL": {
+      "plausible_rate_%": {
+        "mean": 78.33,
+        "std": 5.77,
+        "ci95": [
+          63.99,
+          92.68
+        ],
+        "per_run": [
+          75.0,
+          85.0,
+          75.0
+        ],
+        "ci95_note": "t interval clipped to the metric's valid range [0, 100]"
+      },
+      "correct_rate_%": {
+        "mean": 53.33,
+        "std": 10.41,
+        "ci95": [
+          27.48,
+          79.19
+        ],
+        "per_run": [
+          50.0,
+          65.0,
+          45.0
+        ],
+        "ci95_note": "t interval clipped to the metric's valid range [0, 100]"
+      },
+      "overfitting_rate_%": {
+        "mean": 17.27,
+        "std": 4.73,
+        "ci95": [
+          5.51,
+          29.03
+        ],
+        "per_run": [
+          20.0,
+          11.8,
+          20.0
+        ],
+        "ci95_note": "t interval clipped to the metric's valid range [0, 100]"
+      },
+      "avg_candidates": {
+        "mean": 13.85,
+        "std": 2.03,
+        "ci95": [
+          8.81,
+          18.89
+        ],
+        "per_run": [
+          15.8,
+          11.75,
+          14
+        ],
+        "ci95_note": "t interval"
+      },
+      "avg_seconds": {
+        "mean": 10.38,
+        "std": 0.45,
+        "ci95": [
+          9.26,
+          11.49
+        ],
+        "per_run": [
+          10.3,
+          9.97,
+          10.86
+        ],
+        "ci95_note": "t interval"
+      },
+      "faults": {
+        "mean": 20,
+        "std": 0.0,
+        "ci95": [
+          20.0,
+          20.0
+        ],
+        "per_run": [
+          20,
+          20,
+          20
+        ],
+        "ci95_note": "t interval"
+      }
+    },
+    "MUT_ONLY": {
+      "plausible_rate_%": {
+        "mean": 68.33,
+        "std": 2.89,
+        "ci95": [
+          61.16,
+          75.5
+        ],
+        "per_run": [
+          70.0,
+          70.0,
+          65.0
+        ],
+        "ci95_note": "t interval clipped to the metric's valid range [0, 100]"
+      },
+      "correct_rate_%": {
+        "mean": 56.67,
+        "std": 7.64,
+        "ci95": [
+          37.69,
+          75.64
+        ],
+        "per_run": [
+          50.0,
+          65.0,
+          55.0
+        ],
+        "ci95_note": "t interval clipped to the metric's valid range [0, 100]"
+      },
+      "overfitting_rate_%": {
+        "mean": 9.7,
+        "std": 10.84,
+        "ci95": [
+          0.0,
+          36.63
+        ],
+        "per_run": [
+          21.4,
+          0.0,
+          7.7
+        ],
+        "ci95_note": "t interval clipped to the metric's valid range [0, 100]"
+      },
+      "avg_candidates": {
+        "mean": 9.13,
+        "std": 0.86,
+        "ci95": [
+          7.0,
+          11.27
+        ],
+        "per_run": [
+          9.5,
+          9.75,
+          8.15
+        ],
+        "ci95_note": "t interval"
+      },
+      "avg_seconds": {
+        "mean": 6.56,
+        "std": 0.81,
+        "ci95": [
+          4.56,
+          8.56
+        ],
+        "per_run": [
+          6.24,
+          7.48,
+          5.97
+        ],
+        "ci95_note": "t interval"
+      },
+      "faults": {
+        "mean": 20,
+        "std": 0.0,
+        "ci95": [
+          20.0,
+          20.0
+        ],
+        "per_run": [
+          20,
+          20,
+          20
+        ],
+        "ci95_note": "t interval"
+      }
+    },
+    "BEAFIX": {
+      "plausible_rate_%": {
+        "mean": 90.0,
+        "std": 0.0,
+        "ci95": [
+          90.0,
+          90.0
+        ],
+        "per_run": [
+          90.0,
+          90.0,
+          90.0
+        ],
+        "ci95_note": "t interval clipped to the metric's valid range [0, 100]"
+      },
+      "correct_rate_%": {
+        "mean": 65.0,
+        "std": 5.0,
+        "ci95": [
+          52.58,
+          77.42
+        ],
+        "per_run": [
+          70.0,
+          65.0,
+          60.0
+        ],
+        "ci95_note": "t interval clipped to the metric's valid range [0, 100]"
+      },
+      "overfitting_rate_%": {
+        "mean": 20.37,
+        "std": 8.5,
+        "ci95": [
+          0.0,
+          41.48
+        ],
+        "per_run": [
+          22.2,
+          11.1,
+          27.8
+        ],
+        "ci95_note": "t interval clipped to the metric's valid range [0, 100]"
+      },
+      "avg_candidates": {
+        "mean": 0,
+        "std": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "per_run": [
+          0,
+          0,
+          0
+        ],
+        "ci95_note": "t interval"
+      },
+      "avg_seconds": {
+        "mean": 9.39,
+        "std": 0.69,
+        "ci95": [
+          7.68,
+          11.1
+        ],
+        "per_run": [
+          8.81,
+          9.21,
+          10.15
+        ],
+        "ci95_note": "t interval"
+      },
+      "faults": {
+        "mean": 20,
+        "std": 0.0,
+        "ci95": [
+          20.0,
+          20.0
+        ],
+        "per_run": [
+          20,
+          20,
+          20
+        ],
+        "ci95_note": "t interval"
+      }
+    }
+  },
+  "paired_tests": {
+    "PROPOSED_vs_NO_LOC": {
+      "paired_cases": 60,
+      "mcnemar_correct": {
+        "only_PROPOSED": 2,
+        "only_other": 4,
+        "p_value": 0.6875
+      },
+      "mcnemar_plausible": {
+        "only_PROPOSED": 0,
+        "only_other": 0,
+        "p_value": 1.0
+      },
+      "wilcoxon_candidates": {
+        "statistic": 270.0,
+        "p_value": 0.0052,
+        "mean_PROPOSED": 12.93,
+        "mean_other": 16.4
+      },
+      "wilcoxon_seconds": {
+        "statistic": 451.0,
+        "p_value": 0.0011,
+        "mean_PROPOSED": 9.8,
+        "mean_other": 12.71
+      }
+    },
+    "PROPOSED_vs_NO_TPL": {
+      "paired_cases": 60,
+      "mcnemar_correct": {
+        "only_PROPOSED": 2,
+        "only_other": 2,
+        "p_value": 1.0
+      },
+      "mcnemar_plausible": {
+        "only_PROPOSED": 6,
+        "only_other": 1,
+        "p_value": 0.125
+      },
+      "wilcoxon_candidates": {
+        "statistic": 105.0,
+        "p_value": 1.0,
+        "mean_PROPOSED": 12.93,
+        "mean_other": 13.85
+      },
+      "wilcoxon_seconds": {
+        "statistic": 149.0,
+        "p_value": 0.3364,
+        "mean_PROPOSED": 9.8,
+        "mean_other": 10.38
+      }
+    },
+    "PROPOSED_vs_MUT_ONLY": {
+      "paired_cases": 60,
+      "mcnemar_correct": {
+        "only_PROPOSED": 5,
+        "only_other": 7,
+        "p_value": 0.7744
+      },
+      "mcnemar_plausible": {
+        "only_PROPOSED": 12,
+        "only_other": 1,
+        "p_value": 0.0034
+      },
+      "wilcoxon_candidates": {
+        "statistic": 505.0,
+        "p_value": 0.0407,
+        "mean_PROPOSED": 12.93,
+        "mean_other": 9.13
+      },
+      "wilcoxon_seconds": {
+        "statistic": 622.0,
+        "p_value": 0.0706,
+        "mean_PROPOSED": 9.8,
+        "mean_other": 6.56
+      }
+    },
+    "PROPOSED_vs_BEAFIX": {
+      "paired_cases": 60,
+      "mcnemar_correct": {
+        "only_PROPOSED": 5,
+        "only_other": 12,
+        "p_value": 0.1435
+      },
+      "mcnemar_plausible": {
+        "only_PROPOSED": 4,
+        "only_other": 6,
+        "p_value": 0.7539
+      },
+      "wilcoxon_candidates": {
+        "statistic": null,
+        "p_value": "n/a",
+        "mean_PROPOSED": 12.93,
+        "mean_other": "n/a"
+      },
+      "wilcoxon_seconds": {
+        "statistic": 728.0,
+        "p_value": 0.1686,
+        "mean_PROPOSED": 9.8,
+        "mean_other": 9.39
+      }
+    }
+  },
+  "note": "p < 0.05 = statistically significant difference. Overfitting rate as defined in evaluation.py (seen pass, held-out fail)."
+}

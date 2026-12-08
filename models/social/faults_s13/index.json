@@ -1,0 +1,31 @@
+[
+  {
+    "id": "F01",
+    "order": 1,
+    "injected": [
+      "HasEmail: 'all'->'some' (quantifier)"
+    ]
+  },
+  {
+    "id": "F02",
+    "order": 1,
+    "injected": [
+      "drop fact HasEmail"
+    ]
+  },
+  {
+    "id": "F03",
+    "order": 1,
+    "injected": [
+      "drop fact NoBlockedFriends"
+    ]
+  },
+  {
+    "id": "F04",
+    "order": 2,
+    "injected": [
+      "HasEmail: 'some'->'lone' (quantifier/multiplicity)",
+      "Irreflexive: 'no'->'lone' (multiplicity)"
+    ]
+  }
+]

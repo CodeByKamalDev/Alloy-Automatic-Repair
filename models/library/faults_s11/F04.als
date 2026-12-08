@@ -1,0 +1,16 @@
+sig Author {}
+sig Fine {}
+sig Book { author: set Author }
+sig Member { borrowed: set Book, fines: set Fine }
+
+fact MaxLoans {
+  some m: Member | #m.borrowed <= 2
+}
+
+fact SingleBorrower {
+  all b: Book | lone borrowed.b
+}
+
+fact FinedCannotBorrow {
+  all m: Member | some m.fines implies no m.borrowed
+}

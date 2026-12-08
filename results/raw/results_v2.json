@@ -1395,5 +1395,663 @@
   "correct": true,
   "overfit": false,
   "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F01",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 4.599,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "RootTop",
+    "no (Root . parent)"
+   ],
+   [
+    "OthersHaveParent",
+    "all o : Obj - Root | one (o . parent)"
+   ],
+   [
+    "Acyclic",
+    "no d : Dir | d in (d . (^ parent))"
+   ],
+   [
+    "ReachRoot",
+    "all o : Obj - Root | Root in (o . (^ parent))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F02",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 5.067,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "RootTop",
+    "no (Root . parent)"
+   ],
+   [
+    "OthersHaveParent",
+    "all o : Obj + Root | one o"
+   ],
+   [
+    "Acyclic",
+    "no d : Dir | d in (d . (^ parent))"
+   ],
+   [
+    "ReachRoot",
+    "all o : Obj - Root | Root in (o . (^ parent))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F03",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 3.658,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "RootTop",
+    "! (some (Root . parent))"
+   ],
+   [
+    "OthersHaveParent",
+    "all o : Obj - Root | one (o . parent)"
+   ],
+   [
+    "Acyclic",
+    "no d : Dir | d in (d . (^ parent))"
+   ],
+   [
+    "ReachRoot",
+    "all o : Obj - Root | Root in (o . (^ parent))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "filesystem",
+  "fault": "F04",
+  "order": 2,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 13.93,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "RootTop",
+    "no (Root . parent)"
+   ],
+   [
+    "OthersHaveParent",
+    "all o : Obj - Root | one (o . parent)"
+   ],
+   [
+    "Acyclic",
+    "some d : Dir | ! (d in (d . (^ parent)))"
+   ],
+   [
+    "ReachRoot",
+    "all o : Obj - Root | Root in (o . (^ parent))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F01",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 4.143,
+  "edit_size": 3,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "OneRoomPerGuest",
+    "all g : Guest | lone (g . stays)"
+   ],
+   [
+    "RoomExclusive",
+    "all r : Room | lone (stays . r)"
+   ],
+   [
+    "UsedHotel",
+    "some Guest"
+   ],
+   [
+    "NoStrandedGuests",
+    "all g : Guest | some (g . stays)"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F02",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 9.488,
+  "edit_size": 2,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "OneRoomPerGuest",
+    "all g : Guest | ! (! (one (g . stays)))"
+   ],
+   [
+    "RoomExclusive",
+    "all r : Room | lone (stays . r)"
+   ],
+   [
+    "UsedHotel",
+    "some Guest"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F03",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 4.624,
+  "edit_size": 3,
+  "edits": [],
+  "held_pass": false,
+  "equivalent": false,
+  "correct": false,
+  "overfit": true,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "OneRoomPerGuest",
+    "all g : Guest | lone (g . stays)"
+   ],
+   [
+    "RoomExclusive",
+    "one r : Room | ! (lone (stays . r))"
+   ],
+   [
+    "NoStrandedGuests",
+    "all g : Guest | some (g . stays)"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "hotel",
+  "fault": "F04",
+  "order": 2,
+  "method": "BEAFIX",
+  "plausible": false,
+  "candidates": 0,
+  "seconds": 12.368,
+  "edit_size": 0,
+  "edits": [],
+  "held_pass": null,
+  "equivalent": null,
+  "correct": false,
+  "overfit": false,
+  "tool_status": "no-repair",
+  "external": true
+ },
+ {
+  "model": "library",
+  "fault": "F01",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 3.097,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "BookHasAuthor",
+    "all b : Book | some (b . author)"
+   ],
+   [
+    "MaxLoans",
+    "all m : Member | (# {m . borrowed}) <= 2"
+   ],
+   [
+    "SingleBorrower",
+    "all b : Book | lone (borrowed . b)"
+   ],
+   [
+    "FinedCannotBorrow",
+    "all m : Member | (some (m . fines)) => (lone (m . (* borrowed)))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F02",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 2.539,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "BookHasAuthor",
+    "all b : Book | some (b . author)"
+   ],
+   [
+    "MaxLoans",
+    "all m : Member | (# {m . borrowed}) <= 2"
+   ],
+   [
+    "SingleBorrower",
+    "all b : Book | lone (borrowed . b)"
+   ],
+   [
+    "FinedCannotBorrow",
+    "all m : Member | (no (m . fines)) || (no (m . borrowed))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F03",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 3.23,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "BookHasAuthor",
+    "all b : Book | some (b . author)"
+   ],
+   [
+    "MaxLoans",
+    "all m : Member | (# {m . borrowed}) <= 2"
+   ],
+   [
+    "SingleBorrower",
+    "all b : Book | lone (borrowed . b)"
+   ],
+   [
+    "FinedCannotBorrow",
+    "all m : Member | (some (m . fines)) => (no (m . borrowed))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "library",
+  "fault": "F04",
+  "order": 2,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 2.985,
+  "edit_size": 3,
+  "edits": [],
+  "held_pass": false,
+  "equivalent": false,
+  "correct": false,
+  "overfit": true,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "BookHasAuthor",
+    "all b : Book | ! (lone (b . author))"
+   ],
+   [
+    "MaxLoans",
+    "all m : Member | (# {m . borrowed}) <= 2"
+   ],
+   [
+    "FinedCannotBorrow",
+    "all m : Member | (some (m . fines)) => (no (m . borrowed))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F01",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 7.821,
+  "edit_size": 3,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "Symmetric",
+    "! (friends - blocked != (~ friends))"
+   ],
+   [
+    "Irreflexive",
+    "no p : Person | p in (p . friends)"
+   ],
+   [
+    "HasEmail",
+    "all p : Person | some (p . email)"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F02",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 2.896,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "Symmetric",
+    "friends = (~ friends)"
+   ],
+   [
+    "Irreflexive",
+    "no p : Person | p in (p . friends)"
+   ],
+   [
+    "NoBlockedFriends",
+    "no (friends & blocked)"
+   ],
+   [
+    "HasEmail",
+    "all p : Person | some (p . email)"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F03",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 2.811,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "Symmetric",
+    "friends = (~ friends)"
+   ],
+   [
+    "Irreflexive",
+    "no p : Person | p in (p . friends)"
+   ],
+   [
+    "NoBlockedFriends",
+    "no (friends & blocked)"
+   ],
+   [
+    "HasEmail",
+    "all p : Person | ! (no (p . email))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "social",
+  "fault": "F04",
+  "order": 2,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 2.631,
+  "edit_size": 3,
+  "edits": [],
+  "held_pass": false,
+  "equivalent": false,
+  "correct": false,
+  "overfit": true,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "Symmetric",
+    "friends = (~ friends)"
+   ],
+   [
+    "NoBlockedFriends",
+    "no blocked"
+   ],
+   [
+    "HasEmail",
+    "all p : Person | some (p . email)"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F01",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": false,
+  "candidates": 0,
+  "seconds": 61.808,
+  "edit_size": 0,
+  "edits": [],
+  "held_pass": null,
+  "equivalent": null,
+  "correct": false,
+  "overfit": false,
+  "tool_status": "no-repair",
+  "external": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F02",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 1.665,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "MembershipRule",
+    "all s : Student | one (s . groups)"
+   ],
+   [
+    "EnrollRule",
+    "all c : Course | some (c . enrolled)"
+   ],
+   [
+    "NoCyclePrereq",
+    "no c : Course | c in (c . (^ prereq))"
+   ],
+   [
+    "GroupsUsed",
+    "all g : Group | ! (no (groups . g))"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F03",
+  "order": 1,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 14.32,
+  "edit_size": 3,
+  "edits": [],
+  "held_pass": false,
+  "equivalent": false,
+  "correct": false,
+  "overfit": true,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "MembershipRule",
+    "all s : Student | one (s . groups)"
+   ],
+   [
+    "EnrollRule",
+    "all c : Course | some (c . enrolled)"
+   ],
+   [
+    "GroupsUsed",
+    "all g : Group | ! (some prereq)"
+   ]
+  ],
+  "seen_pass": true
+ },
+ {
+  "model": "student_course",
+  "fault": "F04",
+  "order": 2,
+  "method": "BEAFIX",
+  "plausible": true,
+  "candidates": 0,
+  "seconds": 12.533,
+  "edit_size": 4,
+  "edits": [],
+  "held_pass": true,
+  "equivalent": true,
+  "correct": true,
+  "overfit": false,
+  "tool_status": "plausible",
+  "external": true,
+  "repaired_facts": [
+   [
+    "MembershipRule",
+    "all s : Student | one (s . groups)"
+   ],
+   [
+    "EnrollRule",
+    "all c : Course | some (c . enrolled)"
+   ],
+   [
+    "NoCyclePrereq",
+    "no c : Course | c in (c . (^ prereq))"
+   ],
+   [
+    "GroupsUsed",
+    "all g : Group | some (groups . g)"
+   ]
+  ],
+  "seen_pass": true
  }
 ]

@@ -1,0 +1,94 @@
+{
+  "id": "production_inv2_14",
+  "problem": "production",
+  "source": "production/production_inv2_14.als",
+  "predicate": "inv2",
+  "faulty_body": "all c:Component | c not in c.parts",
+  "reference_body": "all c:Component | c not in c.^parts",
+  "tests": [
+    {
+      "name": "t10",
+      "kind": "neg",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t3",
+      "kind": "diff",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": false
+    },
+    {
+      "name": "t5",
+      "kind": "pos",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t6",
+      "kind": "pos",
+      "expected": true,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t8",
+      "kind": "neg",
+      "expected": false,
+      "split": "seen",
+      "passes_faulty": true
+    },
+    {
+      "name": "t0",
+      "kind": "diff",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t1",
+      "kind": "diff",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t11",
+      "kind": "neg",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": true
+    },
+    {
+      "name": "t2",
+      "kind": "diff",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": false
+    },
+    {
+      "name": "t4",
+      "kind": "pos",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": true
+    },
+    {
+      "name": "t7",
+      "kind": "pos",
+      "expected": true,
+      "split": "held",
+      "passes_faulty": true
+    },
+    {
+      "name": "t9",
+      "kind": "neg",
+      "expected": false,
+      "split": "held",
+      "passes_faulty": true
+    }
+  ]
+}

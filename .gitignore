@@ -8,3 +8,8 @@ venv/
 .DS_Store
 Thumbs.db
 alloy.jar
+
+# generated
+data/
+baselines/tools/
+results/review/review_key.csv

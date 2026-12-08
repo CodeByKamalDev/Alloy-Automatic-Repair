@@ -1,0 +1,928 @@
+{
+  "overall": {
+    "PROPOSED": {
+      "faults": 20,
+      "plausible_repairs": 19,
+      "correct_repairs": 12,
+      "overfitting_repairs": 3,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 95.0,
+      "correct_rate_%": 60.0,
+      "overfitting_rate_%": 15.8,
+      "avg_candidates": {
+        "mean": 11.1,
+        "std": 11.97
+      },
+      "avg_seconds": {
+        "mean": 9.58,
+        "std": 11.98
+      },
+      "avg_edit_size": {
+        "mean": 1.05,
+        "std": 0.23
+      }
+    },
+    "NO_LOC": {
+      "faults": 20,
+      "plausible_repairs": 19,
+      "correct_repairs": 13,
+      "overfitting_repairs": 3,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 95.0,
+      "correct_rate_%": 65.0,
+      "overfitting_rate_%": 15.8,
+      "avg_candidates": {
+        "mean": 13.55,
+        "std": 11.81
+      },
+      "avg_seconds": {
+        "mean": 12.28,
+        "std": 11.84
+      },
+      "avg_edit_size": {
+        "mean": 1.05,
+        "std": 0.23
+      }
+    },
+    "NO_TPL": {
+      "faults": 20,
+      "plausible_repairs": 17,
+      "correct_repairs": 13,
+      "overfitting_repairs": 2,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 85.0,
+      "correct_rate_%": 65.0,
+      "overfitting_rate_%": 11.8,
+      "avg_candidates": {
+        "mean": 11.75,
+        "std": 14.26
+      },
+      "avg_seconds": {
+        "mean": 9.97,
+        "std": 13.51
+      },
+      "avg_edit_size": {
+        "mean": 1.06,
+        "std": 0.24
+      }
+    },
+    "MUT_ONLY": {
+      "faults": 20,
+      "plausible_repairs": 14,
+      "correct_repairs": 13,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 70.0,
+      "correct_rate_%": 65.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 9.75,
+        "std": 5.87
+      },
+      "avg_seconds": {
+        "mean": 7.48,
+        "std": 4.42
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "BEAFIX": {
+      "faults": 20,
+      "plausible_repairs": 18,
+      "correct_repairs": 13,
+      "overfitting_repairs": 2,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 90.0,
+      "correct_rate_%": 65.0,
+      "overfitting_rate_%": 11.1,
+      "avg_candidates": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "avg_seconds": {
+        "mean": 9.21,
+        "std": 18.18
+      },
+      "avg_edit_size": {
+        "mean": 3.72,
+        "std": 0.46
+      }
+    }
+  },
+  "by_fault_order": {
+    "BEAFIX|1-edit": {
+      "faults": 15,
+      "plausible_repairs": 15,
+      "correct_repairs": 12,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 80.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "avg_seconds": {
+        "mean": 2.84,
+        "std": 0.3
+      },
+      "avg_edit_size": {
+        "mean": 3.87,
+        "std": 0.35
+      }
+    },
+    "BEAFIX|2-edit": {
+      "faults": 5,
+      "plausible_repairs": 3,
+      "correct_repairs": 1,
+      "overfitting_repairs": 2,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 60.0,
+      "correct_rate_%": 20.0,
+      "overfitting_rate_%": 66.7,
+      "avg_candidates": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "avg_seconds": {
+        "mean": 28.34,
+        "std": 30.97
+      },
+      "avg_edit_size": {
+        "mean": 3,
+        "std": 0.0
+      }
+    },
+    "MUT_ONLY|1-edit": {
+      "faults": 15,
+      "plausible_repairs": 13,
+      "correct_repairs": 12,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 86.7,
+      "correct_rate_%": 80.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 9.2,
+        "std": 5.45
+      },
+      "avg_seconds": {
+        "mean": 6.97,
+        "std": 4.16
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "MUT_ONLY|2-edit": {
+      "faults": 5,
+      "plausible_repairs": 1,
+      "correct_repairs": 1,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 20.0,
+      "correct_rate_%": 20.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 11.4,
+        "std": 7.44
+      },
+      "avg_seconds": {
+        "mean": 8.99,
+        "std": 5.33
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0
+      }
+    },
+    "NO_LOC|1-edit": {
+      "faults": 15,
+      "plausible_repairs": 15,
+      "correct_repairs": 11,
+      "overfitting_repairs": 1,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 73.3,
+      "overfitting_rate_%": 6.7,
+      "avg_candidates": {
+        "mean": 10.87,
+        "std": 8.94
+      },
+      "avg_seconds": {
+        "mean": 9.19,
+        "std": 8.26
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "NO_LOC|2-edit": {
+      "faults": 5,
+      "plausible_repairs": 4,
+      "correct_repairs": 2,
+      "overfitting_repairs": 2,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 80.0,
+      "correct_rate_%": 40.0,
+      "overfitting_rate_%": 50.0,
+      "avg_candidates": {
+        "mean": 21.6,
+        "std": 16.59
+      },
+      "avg_seconds": {
+        "mean": 21.56,
+        "std": 16.84
+      },
+      "avg_edit_size": {
+        "mean": 1.25,
+        "std": 0.5
+      }
+    },
+    "NO_TPL|1-edit": {
+      "faults": 15,
+      "plausible_repairs": 15,
+      "correct_repairs": 12,
+      "overfitting_repairs": 1,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 80.0,
+      "overfitting_rate_%": 6.7,
+      "avg_candidates": {
+        "mean": 6.87,
+        "std": 8.43
+      },
+      "avg_seconds": {
+        "mean": 5.31,
+        "std": 7.37
+      },
+      "avg_edit_size": {
+        "mean": 1.07,
+        "std": 0.26
+      }
+    },
+    "NO_TPL|2-edit": {
+      "faults": 5,
+      "plausible_repairs": 2,
+      "correct_repairs": 1,
+      "overfitting_repairs": 1,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 40.0,
+      "correct_rate_%": 20.0,
+      "overfitting_rate_%": 50.0,
+      "avg_candidates": {
+        "mean": 26.4,
+        "std": 18.96
+      },
+      "avg_seconds": {
+        "mean": 23.93,
+        "std": 18.78
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "PROPOSED|1-edit": {
+      "faults": 15,
+      "plausible_repairs": 15,
+      "correct_repairs": 11,
+      "overfitting_repairs": 1,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 73.3,
+      "overfitting_rate_%": 6.7,
+      "avg_candidates": {
+        "mean": 7.47,
+        "std": 7.48
+      },
+      "avg_seconds": {
+        "mean": 5.75,
+        "std": 6.73
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "PROPOSED|2-edit": {
+      "faults": 5,
+      "plausible_repairs": 4,
+      "correct_repairs": 1,
+      "overfitting_repairs": 2,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 80.0,
+      "correct_rate_%": 20.0,
+      "overfitting_rate_%": 50.0,
+      "avg_candidates": {
+        "mean": 22,
+        "std": 16.93
+      },
+      "avg_seconds": {
+        "mean": 21.06,
+        "std": 17.43
+      },
+      "avg_edit_size": {
+        "mean": 1.25,
+        "std": 0.5
+      }
+    }
+  },
+  "by_model": {
+    "BEAFIX|filesystem": {
+      "faults": 4,
+      "plausible_repairs": 4,
+      "correct_repairs": 4,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 100.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "avg_seconds": {
+        "mean": 2.56,
+        "std": 0.11
+      },
+      "avg_edit_size": {
+        "mean": 3.75,
+        "std": 0.5
+      }
+    },
+    "BEAFIX|hotel": {
+      "faults": 4,
+      "plausible_repairs": 4,
+      "correct_repairs": 3,
+      "overfitting_repairs": 1,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 75.0,
+      "overfitting_rate_%": 25.0,
+      "avg_candidates": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "avg_seconds": {
+        "mean": 2.58,
+        "std": 0.49
+      },
+      "avg_edit_size": {
+        "mean": 3.25,
+        "std": 0.5
+      }
+    },
+    "BEAFIX|library": {
+      "faults": 4,
+      "plausible_repairs": 3,
+      "correct_repairs": 2,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 75.0,
+      "correct_rate_%": 50.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "avg_seconds": {
+        "mean": 17.74,
+        "std": 29.53
+      },
+      "avg_edit_size": {
+        "mean": 4,
+        "std": 0.0
+      }
+    },
+    "BEAFIX|social": {
+      "faults": 4,
+      "plausible_repairs": 4,
+      "correct_repairs": 1,
+      "overfitting_repairs": 1,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 25.0,
+      "overfitting_rate_%": 25.0,
+      "avg_candidates": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "avg_seconds": {
+        "mean": 5.37,
+        "std": 5.45
+      },
+      "avg_edit_size": {
+        "mean": 3.75,
+        "std": 0.5
+      }
+    },
+    "BEAFIX|student_course": {
+      "faults": 4,
+      "plausible_repairs": 3,
+      "correct_repairs": 3,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 75.0,
+      "correct_rate_%": 75.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 0,
+        "std": 0.0
+      },
+      "avg_seconds": {
+        "mean": 17.81,
+        "std": 29.28
+      },
+      "avg_edit_size": {
+        "mean": 4,
+        "std": 0.0
+      }
+    },
+    "MUT_ONLY|filesystem": {
+      "faults": 4,
+      "plausible_repairs": 4,
+      "correct_repairs": 3,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 75.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 3.75,
+        "std": 3.4
+      },
+      "avg_seconds": {
+        "mean": 2.66,
+        "std": 2.09
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "MUT_ONLY|hotel": {
+      "faults": 4,
+      "plausible_repairs": 2,
+      "correct_repairs": 2,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 50.0,
+      "correct_rate_%": 50.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 13,
+        "std": 6.68
+      },
+      "avg_seconds": {
+        "mean": 8.67,
+        "std": 4.77
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "MUT_ONLY|library": {
+      "faults": 4,
+      "plausible_repairs": 3,
+      "correct_repairs": 3,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 75.0,
+      "correct_rate_%": 75.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 9.5,
+        "std": 7.05
+      },
+      "avg_seconds": {
+        "mean": 7.34,
+        "std": 5.81
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "MUT_ONLY|social": {
+      "faults": 4,
+      "plausible_repairs": 2,
+      "correct_repairs": 2,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 50.0,
+      "correct_rate_%": 50.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 10.25,
+        "std": 3.3
+      },
+      "avg_seconds": {
+        "mean": 9.33,
+        "std": 2.54
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "MUT_ONLY|student_course": {
+      "faults": 4,
+      "plausible_repairs": 3,
+      "correct_repairs": 3,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 75.0,
+      "correct_rate_%": 75.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 12.25,
+        "std": 5.56
+      },
+      "avg_seconds": {
+        "mean": 9.39,
+        "std": 3.74
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "NO_LOC|filesystem": {
+      "faults": 4,
+      "plausible_repairs": 4,
+      "correct_repairs": 4,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 100.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 3.25,
+        "std": 2.87
+      },
+      "avg_seconds": {
+        "mean": 2.8,
+        "std": 2.9
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "NO_LOC|hotel": {
+      "faults": 4,
+      "plausible_repairs": 4,
+      "correct_repairs": 3,
+      "overfitting_repairs": 1,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 75.0,
+      "overfitting_rate_%": 25.0,
+      "avg_candidates": {
+        "mean": 5.75,
+        "std": 4.99
+      },
+      "avg_seconds": {
+        "mean": 4.63,
+        "std": 4.11
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "NO_LOC|library": {
+      "faults": 4,
+      "plausible_repairs": 4,
+      "correct_repairs": 4,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 100.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 14.5,
+        "std": 13.53
+      },
+      "avg_seconds": {
+        "mean": 12.79,
+        "std": 15.23
+      },
+      "avg_edit_size": {
+        "mean": 1.25,
+        "std": 0.5
+      }
+    },
+    "NO_LOC|social": {
+      "faults": 4,
+      "plausible_repairs": 4,
+      "correct_repairs": 1,
+      "overfitting_repairs": 1,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 25.0,
+      "overfitting_rate_%": 25.0,
+      "avg_candidates": {
+        "mean": 19.5,
+        "std": 9.11
+      },
+      "avg_seconds": {
+        "mean": 18.54,
+        "std": 8.86
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "NO_LOC|student_course": {
+      "faults": 4,
+      "plausible_repairs": 3,
+      "correct_repairs": 1,
+      "overfitting_repairs": 1,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 75.0,
+      "correct_rate_%": 25.0,
+      "overfitting_rate_%": 33.3,
+      "avg_candidates": {
+        "mean": 24.75,
+        "std": 12.09
+      },
+      "avg_seconds": {
+        "mean": 22.65,
+        "std": 12.59
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "NO_TPL|filesystem": {
+      "faults": 4,
+      "plausible_repairs": 4,
+      "correct_repairs": 3,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 75.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 4.75,
+        "std": 4.35
+      },
+      "avg_seconds": {
+        "mean": 4.09,
+        "std": 4.6
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "NO_TPL|hotel": {
+      "faults": 4,
+      "plausible_repairs": 4,
+      "correct_repairs": 3,
+      "overfitting_repairs": 1,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 75.0,
+      "overfitting_rate_%": 25.0,
+      "avg_candidates": {
+        "mean": 7.5,
+        "std": 7.23
+      },
+      "avg_seconds": {
+        "mean": 4.94,
+        "std": 4.68
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "NO_TPL|library": {
+      "faults": 4,
+      "plausible_repairs": 3,
+      "correct_repairs": 3,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 75.0,
+      "correct_rate_%": 75.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 13,
+        "std": 18.35
+      },
+      "avg_seconds": {
+        "mean": 12.04,
+        "std": 19.13
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "NO_TPL|social": {
+      "faults": 4,
+      "plausible_repairs": 3,
+      "correct_repairs": 2,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 75.0,
+      "correct_rate_%": 50.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 19.25,
+        "std": 19.14
+      },
+      "avg_seconds": {
+        "mean": 17.9,
+        "std": 18.79
+      },
+      "avg_edit_size": {
+        "mean": 1.33,
+        "std": 0.58
+      }
+    },
+    "NO_TPL|student_course": {
+      "faults": 4,
+      "plausible_repairs": 3,
+      "correct_repairs": 2,
+      "overfitting_repairs": 1,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 75.0,
+      "correct_rate_%": 50.0,
+      "overfitting_rate_%": 33.3,
+      "avg_candidates": {
+        "mean": 14.25,
+        "std": 18.39
+      },
+      "avg_seconds": {
+        "mean": 10.86,
+        "std": 14.98
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "PROPOSED|filesystem": {
+      "faults": 4,
+      "plausible_repairs": 4,
+      "correct_repairs": 3,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 75.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 8.5,
+        "std": 6.14
+      },
+      "avg_seconds": {
+        "mean": 6.77,
+        "std": 6.03
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "PROPOSED|hotel": {
+      "faults": 4,
+      "plausible_repairs": 4,
+      "correct_repairs": 3,
+      "overfitting_repairs": 1,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 75.0,
+      "overfitting_rate_%": 25.0,
+      "avg_candidates": {
+        "mean": 7.5,
+        "std": 7.23
+      },
+      "avg_seconds": {
+        "mean": 4.94,
+        "std": 4.68
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "PROPOSED|library": {
+      "faults": 4,
+      "plausible_repairs": 4,
+      "correct_repairs": 3,
+      "overfitting_repairs": 0,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 75.0,
+      "overfitting_rate_%": 0.0,
+      "avg_candidates": {
+        "mean": 12.5,
+        "std": 17.37
+      },
+      "avg_seconds": {
+        "mean": 11.78,
+        "std": 18.62
+      },
+      "avg_edit_size": {
+        "mean": 1.25,
+        "std": 0.5
+      }
+    },
+    "PROPOSED|social": {
+      "faults": 4,
+      "plausible_repairs": 4,
+      "correct_repairs": 1,
+      "overfitting_repairs": 1,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 100.0,
+      "correct_rate_%": 25.0,
+      "overfitting_rate_%": 25.0,
+      "avg_candidates": {
+        "mean": 12.75,
+        "std": 11.47
+      },
+      "avg_seconds": {
+        "mean": 12.33,
+        "std": 11.86
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    },
+    "PROPOSED|student_course": {
+      "faults": 4,
+      "plausible_repairs": 3,
+      "correct_repairs": 2,
+      "overfitting_repairs": 1,
+      "validation_errors": 0,
+      "equivalence_errors": 0,
+      "plausible_rate_%": 75.0,
+      "correct_rate_%": 50.0,
+      "overfitting_rate_%": 33.3,
+      "avg_candidates": {
+        "mean": 14.25,
+        "std": 18.39
+      },
+      "avg_seconds": {
+        "mean": 12.07,
+        "std": 17.31
+      },
+      "avg_edit_size": {
+        "mean": 1,
+        "std": 0.0
+      }
+    }
+  }
+}

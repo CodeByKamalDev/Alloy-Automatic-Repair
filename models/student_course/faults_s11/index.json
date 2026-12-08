@@ -1,0 +1,31 @@
+[
+  {
+    "id": "F01",
+    "order": 1,
+    "injected": [
+      "GroupsUsed: 'some'->'no' (quantifier/multiplicity)"
+    ]
+  },
+  {
+    "id": "F02",
+    "order": 1,
+    "injected": [
+      "MembershipRule: 'all'->'some' (quantifier)"
+    ]
+  },
+  {
+    "id": "F03",
+    "order": 1,
+    "injected": [
+      "EnrollRule: 'all'->'some' (quantifier)"
+    ]
+  },
+  {
+    "id": "F04",
+    "order": 2,
+    "injected": [
+      "MembershipRule: 'one'->'some' (multiplicity)",
+      "drop fact NoCyclePrereq"
+    ]
+  }
+]
